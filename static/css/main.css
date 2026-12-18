@@ -161,6 +161,61 @@ button {
   box-shadow: 0 6px 20px rgba(167, 23, 64, 0.22);
 }
 
+.header-btn-b2b {
+  border: 1px solid rgba(167, 23, 64, 0.24);
+  background: rgba(167, 23, 64, 0.05);
+  color: var(--cherry);
+  max-width: 220px;
+}
+
+.header-btn-b2b:hover {
+  background: var(--cherry);
+  border-color: var(--cherry);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(167, 23, 64, 0.16);
+}
+
+.header-btn-b2b .b2b-pill-dot {
+  display: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex-shrink: 0;
+}
+
+.header-btn-b2b.is-active-b2b {
+  border-color: rgba(22, 163, 74, 0.32);
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.header-btn-b2b.is-active-b2b:hover {
+  background: #166534;
+  border-color: #166534;
+  color: #fff;
+}
+
+.header-btn-b2b.is-active-b2b .b2b-pill-dot {
+  display: inline-block;
+}
+
+.header-btn-b2b .b2b-pill-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .header-btn-b2b .b2b-pill-text {
+    display: none;
+  }
+  .header-btn-b2b {
+    padding: 10px 12px;
+  }
+}
+
 /* Hero Video */
 .hero-video {
   position: relative;
