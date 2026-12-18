@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <link rel="icon" href="data:,">
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Профиль юридического лица МС37: автозаполнение реквизитов из карточки компании (DOCX, PDF, скан), счета с НДС и закрывающие документы.">
+  <title>Покупайте как юрлицо — МС37</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/business.css">
+</head>
+<body>
+<div class="b2b-body">
+  <header class="header">
+    <a class="logo" href="index.html#top">МС<b>37</b></a>
+    <nav>
+      <a href="index.html#catalog">Продукция</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="index.html#benefits">Производство</a>
+      <a href="index.html#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-btn header-btn-cart" href="cart.html" aria-label="Корзина">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span>Корзина</span>
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="b2b-wrap">
+    <!-- B2B Hero / Onboarding Banner -->
+    <section class="b2b-hero">
+      <div class="b2b-hero-copy">
+        <div class="b2b-eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          МС37 для бизнеса
+        </div>
+        <h1>Покупайте как юрлицо</h1>
+        <p>Загрузите карточку предприятия в DOCX, PDF или фото — мы автоматически распознаем реквизиты и заполним профиль организации для выставления счетов с НДС.</p>
+        <div class="b2b-perks">
+          <span class="b2b-perk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Оплата по счёту с НДС 20%
+          </span>
+          <span class="b2b-perk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Закрывающие документы и УПД
+          </span>
+          <span class="b2b-perk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            Автозаполнение за 2 секунды
+          </span>
+        </div>
+      </div>
+
+      <div class="b2b-status-card" id="b2bStatusCard" hidden>
+        <span class="b2b-status-badge"><i></i>Профиль юрлица активен</span>
+        <div class="b2b-status-name" id="b2bStatusName"></div>
+        <div class="b2b-status-inn" id="b2bStatusInn"></div>
+        <div class="b2b-status-actions">
+          <a class="b2b-status-link" href="cart.html">В корзину →</a>
+          <button type="button" class="b2b-status-delete" id="b2bDeleteProfileBtn">Удалить</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="b2b-grid">
+      <!-- Left Sticky Upload Card -->
+      <aside class="b2b-aside">
+        <div class="b2b-card b2b-upload-card">
+          <div class="b2b-drop" id="b2bDrop">
+            <div class="b2b-drop-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </div>
+            <h2 id="b2bFileName">Перетащите карточку компании сюда</h2>
+            <p class="b2b-drop-types" id="b2bTypes">DOCX, PDF, JPG, PNG или TXT · до 10 МБ</p>
+            <button type="button" class="b2b-btn-pick" id="b2bPickBtn">Выбрать файл</button>
+            <input hidden id="b2bUpload" type="file" accept=".docx,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.txt">
+          </div>
+
+          <div class="b2b-sample-row">
+            <button type="button" class="b2b-link-btn" id="b2bSampleBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Попробовать на примере
+            </button>
+          </div>
+
+          <div class="b2b-msg" id="b2bMessage" aria-live="polite" hidden></div>
+          <details class="b2b-raw" id="b2bRaw" hidden>
+            <summary>Распознанный текст документа</summary>
+            <pre></pre>
+          </details>
+        </div>
+
+        <div class="b2b-privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Распознавание выполняется локально в браузере. В профиль сохраняются только подтверждённые вами реквизиты.</span>
+        </div>
+      </aside>
+
+      <!-- Right Form Card -->
+      <section class="b2b-card b2b-form-card">
+        <div class="b2b-section-head">
+          <h2>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 21h18"></path>
+              <path d="M5 21V7l8-4v18"></path>
+              <path d="M19 21V11l-6-4"></path>
+              <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"></path>
+            </svg>
+            Данные организации
+          </h2>
+          <span class="b2b-count" id="b2bCount">0 из 12</span>
+        </div>
+        <div class="b2b-fields" id="b2bCompanyFields"></div>
+
+        <div class="b2b-divider">
+          <h2 class="b2b-subhead">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="22" x2="21" y2="22"></line>
+              <line x1="6" y1="18" x2="6" y2="11"></line>
+              <line x1="10" y1="18" x2="10" y2="11"></line>
+              <line x1="14" y1="18" x2="14" y2="11"></line>
+              <line x1="18" y1="18" x2="18" y2="11"></line>
+              <polygon points="12 2 20 7 4 7"></polygon>
+            </svg>
+            Банковские реквизиты
+          </h2>
+          <div class="b2b-fields" id="b2bBankingFields"></div>
+        </div>
+
+        <div class="b2b-actions">
+          <button type="button" class="b2b-btn b2b-btn-ghost" id="b2bResetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Очистить
+          </button>
+          <button type="button" class="b2b-btn b2b-btn-secondary" id="b2bCopyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Копировать
+          </button>
+          <button type="button" class="b2b-btn b2b-btn-primary" id="b2bSaveBtn">
+            Сохранить реквизиты
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="b2b-dialog" id="b2bDialog">
+    <div class="b2b-dialog-head">
+      <h3 id="b2bDialogTitle"></h3>
+      <button type="button" class="b2b-dialog-close" id="b2bDialogClose" aria-label="Закрыть">×</button>
+    </div>
+    <div class="b2b-dialog-body" id="b2bDialogBody"></div>
+    <div class="b2b-dialog-opts" id="b2bDialogOpts"></div>
+  </dialog>
+
+  <div class="b2b-toast" id="b2bToast" role="status" hidden></div>
+</div>
+
+<script>
+  window.REQUISITES_STATIC_BASE = "static/requisites/";
+  window.B2B_CONFIG = {
+    exampleUrl: "static/requisites/example.docx"
+  };
+  (function() {
+    try {
+      const items = JSON.parse(localStorage.getItem('mc37_cart_items') || '[]');
+      const qty = Array.isArray(items) ? items.reduce((s, i) => s + (i.qty || 0), 0) : 0;
+      document.querySelectorAll('.cart-count').forEach(el => { el.textContent = String(qty); });
+    } catch (e) {}
+  })();
+</script>
+<script src="static/requisites/v/zip.js"></script>
+<script src="static/requisites/parser.js"></script>
+<script src="static/requisites/readers.js"></script>
+<script src="static/js/business.js"></script>
+</body>
+</html>

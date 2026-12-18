@@ -53,12 +53,12 @@
         </label>
 
         <div class="cart-top-actions">
-          <button type="button" class="top-action-btn" id="business-order-btn">
+          <button type="button" class="top-action-btn" id="business-order-btn" data-business-url="business.html" data-has-company="0">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
             </svg>
-            Заказать как юрлицо
+            <span id="business-order-label">Заказать как юрлицо</span>
           </button>
 
           <button type="button" class="top-action-btn btn-share-cart" id="share-cart-btn" aria-label="Поделиться">
@@ -109,6 +109,10 @@
         </p>
 
         <div class="summary-details">
+          <div class="summary-row" id="cart-business-status" style="display:none;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:8px;">
+            <span id="cart-business-name" style="color:#166534;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
+            <a href="business.html" style="font-size:12px;color:var(--cherry);font-weight:500;flex-shrink:0;">Изменить</a>
+          </div>
           <div class="summary-row">
             <span id="summary-count">Товары (0)</span>
             <span id="summary-items-price">0 ₽</span>
