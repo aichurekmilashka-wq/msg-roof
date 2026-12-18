@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Корзина и оформление предварительного заказа на кровельные материалы и комплектующие МС37.">
+  <title>Корзина — МС37</title>
+  <link rel="stylesheet" href="static/css/main.css">
+  <link rel="stylesheet" href="static/css/cart.css">
+</head>
+<body class="cart-body">
+<header class="header">
+  <a class="logo" href="index.html#top">МС<b>37</b></a>
+  <nav>
+    <a href="index.html#catalog">Каталог</a>
+    <a href="index.html#benefits">Производство</a>
+    <a href="index.html#contacts">Контакты</a>
+    <a class="phone" href="tel:+74932930330">+7 (4932) 930–330</a>
+  </nav>
+  <div class="header-actions">
+    <a class="header-btn header-btn-cart" href="cart.html" aria-label="Корзина">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+      <span>Корзина</span>
+      <span class="cart-count">0</span>
+    </a>
+    <a class="header-btn header-btn-login" href="#login" aria-label="Войти">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Войти</span>
+    </a>
+  </div>
+</header>
+
+<div class="cart-page-wrap">
+  <div class="cart-header-title">
+    <h1>Корзина</h1>
+    <sup class="cart-title-count" id="cart-title-count">0</sup>
+  </div>
+
+  <!-- Cart Content Layout -->
+  <div class="cart-layout" id="cart-content-layout">
+    <!-- Left Main Column -->
+    <div class="cart-main-col">
+      <!-- Top Action Bar -->
+      <div class="cart-card cart-top-bar">
+        <label class="custom-checkbox">
+          <input type="checkbox" id="select-all-checkbox" checked>
+          <span class="checkmark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </span>
+          Выбрать все
+        </label>
+
+        <div class="cart-top-actions">
+          <button type="button" class="top-action-btn" id="business-order-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+            Заказать как юрлицо
+          </button>
+          
+          <button type="button" class="top-action-btn btn-share-cart" id="share-cart-btn" aria-label="Поделиться">
+            <span class="btn-share-content btn-share-default">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Поделиться</span>
+            </span>
+            <span class="btn-share-content btn-share-copied">
+              <svg class="check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>Скопировано</span>
+            </span>
+          </button>
+
+          <button type="button" class="top-action-btn top-action-trash" id="delete-selected-btn" title="Удалить выбранные">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Items Group Card -->
+      <div class="cart-card cart-group-card">
+        <h2 class="group-title">Доступны для заказа <span id="group-count">· 0</span></h2>
+        <div class="cart-items-list" id="cart-items-list">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Sidebar Column (Sticky Order Summary) -->
+    <aside class="cart-sidebar">
+      <div class="cart-card summary-card">
+        <button type="button" class="btn-checkout-main" id="checkout-btn">
+          Оформить заказ
+        </button>
+        <p class="checkout-notice">
+          Доступные способы и время доставки можно выбрать при оформлении заказа
+        </p>
+
+        <div class="summary-details">
+          <div class="summary-row">
+            <span id="summary-count">Товары (0)</span>
+            <span id="summary-items-price">0 ₽</span>
+          </div>
+          <div class="summary-total-row">
+            <span class="summary-total-label">Итого</span>
+            <span class="summary-total-val" id="summary-total-price">0 ₽</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cart-card sidebar-info-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+          <circle cx="5.5" cy="18.5" r="2.5"></circle>
+          <circle cx="18.5" cy="18.5" r="2.5"></circle>
+        </svg>
+        <div>
+          <strong>Прямая поставка с завода</strong>
+          <div>Контроль партии, раскрой в размер и согласование доставки длинномером.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Empty State Card (Hidden by default when items exist) -->
+  <div class="cart-card cart-empty-card" id="cart-empty-card" style="display: none;">
+    <div class="empty-cart-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+    </div>
+    <h2>В вашей корзине пока пусто</h2>
+    <p>Выберите кровельные материалы, сэндвич-панели или доборные элементы в нашем каталоге.</p>
+    <a class="btn-to-catalog" href="index.html#catalog">Перейти в каталог →</a>
+  </div>
+</div>
+
+<!-- Checkout Market Modal -->
+<div class="modal-overlay" id="checkout-modal">
+  <div class="modal-card market-modal-card">
+    <button type="button" class="modal-close" id="modal-close-btn" aria-label="Закрыть">✕</button>
+    
+    <div class="modal-icon-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <path d="M16 10a4 4 0 0 1-8 0"></path>
+      </svg>
+    </div>
+
+    <h2>Оформление заказа</h2>
+    <p class="market-modal-text">
+      Оформить заказ сейчас получится только на сайте Маркета. Мы сохраним Вашу корзину и отправим Вас на сайт маркета
+    </p>
+
+    <div class="market-modal-cart-status">
+      <div class="cart-status-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Корзина сохранена</span>
+      </div>
+      <div class="cart-status-summary" id="modal-cart-summary">0 товаров · 0 ₽</div>
+    </div>
+
+    <div class="market-modal-actions">
+      <a href="https://market.yandex.ru" target="_blank" rel="noopener noreferrer" class="btn-modal-market" id="btn-to-market">
+        <span>Перейти на Маркет</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"></line>
+          <polyline points="7 7 17 7 17 17"></polyline>
+        </svg>
+      </a>
+      <button type="button" class="btn-modal-cancel" id="btn-cancel-modal">
+        Вернуться в корзину
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="static/js/cart.js"></script>
+</body>
+</html>
