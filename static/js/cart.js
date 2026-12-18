@@ -121,6 +121,30 @@
   const modalCartSummary = document.getElementById('modal-cart-summary');
 
   // Business order button: open B2B profile if no company saved yet, otherwise proceed to checkout modal
+  const hydrateBusinessProfile = () => {
+    try {
+      const raw = localStorage.getItem('mc37_business_profile');
+      if (!raw) return;
+      const profile = JSON.parse(raw);
+      if (!profile || typeof profile !== 'object' || !Object.keys(profile).length) return;
+      const label = profile.name || profile.inn || 'Профиль юрлица';
+      if (businessOrderBtn) {
+        businessOrderBtn.dataset.hasCompany = '1';
+        const labelEl = document.getElementById('business-order-label');
+        if (labelEl) {
+          labelEl.textContent = label.length > 24 ? label.slice(0, 23) + '…' : label;
+        }
+      }
+      const statusRow = document.getElementById('cart-business-status');
+      const statusName = document.getElementById('cart-business-name');
+      if (statusRow && statusName) {
+        statusName.textContent = `Юрлицо: ${label}`;
+        statusRow.style.display = 'flex';
+      }
+    } catch {}
+  };
+  hydrateBusinessProfile();
+
   if (businessOrderBtn) {
     businessOrderBtn.addEventListener('click', () => {
       const hasCompany = businessOrderBtn.dataset.hasCompany === '1';
