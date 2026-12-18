@@ -141,6 +141,9 @@
         statusName.textContent = `Юрлицо: ${label}`;
         statusRow.style.display = 'flex';
       }
+      const pillShort = label.length > 22 ? label.slice(0, 21) + '…' : label;
+      document.querySelectorAll('[data-b2b-pill]').forEach(el => el.classList.add('is-active-b2b'));
+      document.querySelectorAll('[data-b2b-pill-label]').forEach(el => { el.textContent = pillShort; });
     } catch {}
   };
   hydrateBusinessProfile();

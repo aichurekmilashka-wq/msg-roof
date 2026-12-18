@@ -425,8 +425,22 @@
     }
   }
 
+  function syncB2bHeaderPill() {
+    try {
+      const raw = localStorage.getItem('mc37_business_profile');
+      if (!raw) return;
+      const profile = JSON.parse(raw);
+      if (!profile || typeof profile !== 'object' || !Object.keys(profile).length) return;
+      const label = profile.name || profile.inn || 'Как юрлицо';
+      const short = label.length > 22 ? label.slice(0, 21) + '…' : label;
+      document.querySelectorAll('[data-b2b-pill]').forEach(el => el.classList.add('is-active-b2b'));
+      document.querySelectorAll('[data-b2b-pill-label]').forEach(el => { el.textContent = short; });
+    } catch {}
+  }
+
   // Initialize interactive components on DOMContentLoaded
   const initApp = () => {
+    syncB2bHeaderPill();
     initHeroVideo();
     initConfigurator();
   };
