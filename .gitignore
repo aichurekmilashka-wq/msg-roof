@@ -1,0 +1,3 @@
+# Local Django database and its transaction files
+db.sqlite3
+db.sqlite3-*
