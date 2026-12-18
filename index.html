@@ -1,11 +1,9 @@
 <!doctype html>
 <html lang="ru">
-<head>
+<head><link rel="icon" href="data:,"><meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="МС37 — интерактивный подбор кровельных сэндвич-панелей и комплектующих.">
-  <link rel="icon" href="data:,">
-  <meta name="robots" content="noindex">
   <title>МС37 — материал становится системой</title>
   <style>
     :root{--ink:#13161b;--muted:#69727c;--line:rgba(19,22,27,.14);--cherry:#a71740;--sky:#dff3ff;--acid:#ccff2f;--p:0;--mx:50%;--my:50%;font-family:Inter,"Segoe UI",Arial,sans-serif;color:#13161b;background:#fff}
@@ -44,7 +42,7 @@
     .roof-stage.has-highlight .layer-hotspot-zone:not(.is-active){opacity:.35}
     .showcase-hint{position:absolute;right:clamp(20px,4vw,62px);bottom:30px;display:inline-flex;align-items:center;gap:10px;color:#64748b;font-size:11px;letter-spacing:.08em;text-transform:uppercase;z-index:20}.hint-pulse{width:8px;height:8px;border-radius:50%;background:#ff3366;box-shadow:0 0 0 0 rgba(255,51,102,.7);animation:hintPulseAnim 2s infinite}@keyframes hintPulseAnim{0%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,51,102,.7)}70%{transform:scale(1);box-shadow:0 0 0 8px rgba(255,51,102,0)}100%{transform:scale(.95);box-shadow:0 0 0 0 rgba(255,51,102,0)}}
     .catalog{padding:120px clamp(18px,5vw,78px);background:#fff}.catalog-head{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:end;margin-bottom:54px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--cherry);margin:0 0 18px}.catalog h2{font-size:clamp(44px,6vw,86px);line-height:.9;letter-spacing:-.065em;font-weight:450;margin:0}.catalog-head>p{color:var(--muted);line-height:1.65;max-width:520px}
-    .tier{display:grid;grid-template-columns:72px 1fr;border-top:1px solid var(--line);padding:36px 0 72px;gap:30px}.tier-name{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--cherry);padding-top:4px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 34px}.product{min-width:0}.product-visual{height:320px;display:grid;place-items:center;background:transparent;overflow:visible;position:relative;padding:20px 14px}.product-visual img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 20px 17px rgba(34,61,77,.16));transition:.45s}.product:hover img{transform:translateY(-6px) rotate(-.5deg) scale(1.015)}.product-meta{padding:22px 0}.product-meta small{font-size:12px;color:var(--cherry);text-transform:uppercase;letter-spacing:.035em}.product-meta h3{font-size:25px;margin:10px 0 8px;font-weight:550;letter-spacing:-.035em}.product-meta p{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 16px}.specs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.specs span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted);background:#fff}.request{display:inline-flex;padding:11px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:#fff;transition:.2s}.request:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .tier{display:grid;grid-template-columns:72px 1fr;border-top:1px solid var(--line);padding:36px 0 72px;gap:30px}.tier-name{align-self:start;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--cherry);padding-top:4px}.products{display:grid;grid-template-columns:repeat(3,1fr);gap:64px 34px}.product{min-width:0}.product-visual{height:320px;display:grid;place-items:center;background:transparent;overflow:visible;position:relative;padding:20px 14px}.product-visual img{width:100%;height:100%;object-fit:contain;mix-blend-mode:normal;filter:var(--product-filter, none) drop-shadow(0 20px 17px rgba(34,61,77,.16));transition:.45s}.product:hover img{transform:translateY(-6px) rotate(-.5deg) scale(1.015)}.product-meta{padding:22px 0}.product-meta small{font-size:12px;color:var(--cherry);text-transform:uppercase;letter-spacing:.035em}.product-meta h3{font-size:25px;margin:10px 0 8px;font-weight:550;letter-spacing:-.035em}.product-meta p{font-size:14px;color:var(--muted);line-height:1.6;margin:0 0 16px}.specs{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}.specs span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted);background:#fff}.request{display:inline-flex;padding:11px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:#fff;transition:.2s}.request:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
     .product-visual-link{display:block;outline:none}.product-visual-link:focus-visible .product-visual{outline:2px solid var(--cherry);outline-offset:4px}.card-actions{display:flex;flex-wrap:wrap;gap:10px}.details{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;border:1px solid var(--ink);border-radius:999px;font-size:13px;font-weight:500;background:var(--ink);color:#fff;transition:all .2s cubic-bezier(0.16,1,0.3,1);cursor:pointer;text-decoration:none;line-height:1;height:38px}.details:hover{background:var(--cherry);border-color:var(--cherry);transform:translateY(-1px)}.cart-control{position:relative;display:inline-flex;align-items:center;height:38px;vertical-align:middle}.cart-btn-main{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;height:100%;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;background:#fff;color:var(--ink);cursor:pointer;transition:all .25s cubic-bezier(0.16,1,0.3,1);white-space:nowrap;opacity:1;transform:scale(1);transform-origin:center;line-height:1}.cart-btn-main:hover{background:var(--cherry);border-color:var(--cherry);color:#fff;transform:translateY(-1px);box-shadow:0 4px 14px rgba(167,23,64,.16)}.cart-stepper{position:absolute;inset:0;display:inline-flex;align-items:center;justify-content:space-between;padding:2px 4px;border:1.5px solid var(--cherry);border-radius:999px;background:#fff;box-shadow:0 4px 16px rgba(167,23,64,.14);opacity:0;transform:scale(.85);pointer-events:none;transition:all .25s cubic-bezier(0.16,1,0.3,1)}.cart-control.is-active .cart-btn-main{opacity:0;transform:scale(.8);pointer-events:none}.cart-control.is-active .cart-stepper{opacity:1;transform:scale(1);pointer-events:auto}.qty-btn{width:30px;height:30px;display:grid;place-items:center;border:none;background:rgba(167,23,64,.08);color:var(--cherry);border-radius:50%;font-size:17px;font-weight:600;cursor:pointer;transition:all .18s ease;user-select:none;line-height:1;padding:0}.qty-btn:hover{background:var(--cherry);color:#fff;transform:scale(1.1)}.qty-btn:active{transform:scale(.9)}.qty-count{min-width:26px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;user-select:none;transition:transform .15s ease}.qty-count.count-pop{animation:countPop .2s cubic-bezier(0.16,1,0.3,1)}@keyframes countPop{0%{transform:scale(1.28)}100%{transform:scale(1)}}.cart-count.badge-pop{animation:badgePop .25s cubic-bezier(0.16,1,0.3,1)}@keyframes badgePop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
     .variant-config{display:grid;gap:14px;margin:18px 0}.variant-group{display:grid;gap:8px}.variant-label{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.variant-label output{font-size:11px;letter-spacing:0;text-transform:none;color:var(--ink)}.variant-options{display:flex;flex-wrap:wrap;gap:7px}.variant-option{min-width:42px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-size:11px;line-height:1;cursor:pointer;transition:.2s}.variant-option:hover{border-color:var(--cherry);color:var(--cherry)}.variant-option.active{background:var(--ink);border-color:var(--ink);color:#fff}.color-option{width:27px;height:27px;padding:0;border:2px solid #fff;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:.2s}.color-option:hover{transform:translateY(-2px);box-shadow:0 0 0 2px rgba(167,23,64,.35)}.color-option.active{box-shadow:0 0 0 2px var(--ink),0 5px 12px rgba(19,22,27,.18)}.selection-note{font-size:11px!important;margin:-7px 0 16px!important;color:var(--muted)!important}
     .benefits{background:#f4f8fa;padding:100px clamp(18px,5vw,78px);display:grid;grid-template-columns:1.1fr 1.9fr;gap:7vw}.benefits h2{font-size:clamp(40px,5vw,72px);letter-spacing:-.06em;line-height:.92;margin:0;font-weight:450}.benefit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.benefit{background:#f4f8fa;padding:28px}.benefit b{color:var(--cherry);font-size:12px}.benefit h3{font-size:20px;margin:30px 0 9px}.benefit p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
@@ -106,18 +104,26 @@
       .layer-chip { font-size: 10px; }
       .benefit-grid { grid-template-columns: minmax(0, 1fr); }
     }
-    .roof-exploded-view img { border-radius: 12px; }
-    .tier-name { align-self: start; }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.product:hover img{transform:none}}
   </style>
 </head>
 <body>
-  <header class="header"><a class="logo" href="#top">МС<b>37</b></a><nav><a href="#story">Как устроен материал</a><a href="#catalog">Продукция</a><a href="#benefits">Производство</a><a href="#contacts">Контакты</a></nav><span style="font-size:13px">Предпросмотр</span></header>
+  <header class="header"><a class="logo" href="#top">МС<b>37</b></a><nav><a href="#story">Как устроен материал</a><a href="#catalog">Продукция</a><a href="#benefits">Производство</a><a href="#contacts">Контакты</a></nav><div class="header-actions"><a class="header-btn header-btn-cart" href="cart.html" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span>Корзина</span><span class="cart-count">0</span></a></div></header>
   <main id="top">
     <section class="motion-story roof-showcase" id="story">
       <div class="stage">
         <div class="stage-label">Кровельный пирог · восемь слоёв</div>
         
+        <div class="showcase-controls">
+          <button type="button" class="showcase-replay-btn" id="replayStoryBtn" aria-label="Повторить сборку конструкции">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 4v6h6"></path>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Собрать / Раскрыть</span>
+          </button>
+        </div>
+
         <!-- Left Side: Interactive Layer List & Descriptions -->
         <div class="showcase-left-panel">
           <div class="scene-title">
@@ -190,10 +196,15 @@
 
         <!-- Right Side: 3D Exploded Sandwich Stage -->
         <div class="product-scene">
-          <div class="roof-stage is-exploded" id="roofStage">
+          <div class="roof-stage is-assembled" id="roofStage">
+            <!-- Unified Solid Assembled Roof -->
+            <div class="roof-assembled-view">
+              <img src="assets/roof-assembled.png" alt="Целиковая собранная кровля" width="1376" height="768">
+            </div>
+
             <!-- 8 Layers Exploded 3D Sandwich View -->
             <div class="roof-exploded-view">
-              <img src="annotated_guides.jpg" alt="Послойная конструкция кровельного пирога" width="1376" height="768">
+              <img src="assets/roof-sandwich-exploded.png" alt="Послойная конструкция кровельного пирога" width="1376" height="768">
 
               <!-- 8 Interactive Hotspot Zones & Badges -->
               <div class="layer-hotspot-zone layer-zone-1" data-layer="1" tabindex="0" role="button" aria-label="Металлочерепица">
@@ -248,22 +259,22 @@
 
     <section class="catalog" id="catalog"><div class="catalog-head"><div><p class="eyebrow">Товарная сетка МС37</p><h2>Выберите<br>комплектацию.</h2></div><p>Три уровня собраны по вашей товарной сетке. Толщину, цвет, длину и доступность партии менеджер подтвердит перед расчётом.</p></div>
       <section class="tier"><div class="tier-name">Премиум</div><div class="products">
-        <article class="product"><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,50–0,70</h3><p>Усиленная толщина и премиальное полимерное покрытие.</p><div class="specs"><span>0,50–0,70 мм</span><span>Бархат</span><span>Шёлк</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Металлочерепица</small><h3>МЧ 0,45–0,55</h3><p>Выразительный профиль и стойкий насыщенный цвет.</p><div class="specs"><span>0,45–0,55 мм</span><span>Бархат</span><span>Шёлк</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>ПСП</small><h3>ПСП 0,45–0,55</h3><p>Профилированная панель с премиальной облицовкой.</p><div class="specs"><span>0,45–0,55 мм</span><span>Бархат</span><span>Шёлк</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Водосточная система</small><h3>Металл НИКА</h3><p>Желоба, трубы и соединительные элементы одной системы.</p><div class="specs"><span>Металл НИКА</span><span>Комплект</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Ограждения</small><h3>Штакетник и 3D-забор</h3><p>Премиальная комплектация ограждений для участка.</p><div class="specs"><span>Штакетник 0,45 / 0,50</span><span>Принт</span><span>Пруток Ø4 мм</span></div></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/profile-sheet-hero.png" alt="Профнастил премиум"></div><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,50–0,70</h3><p>Усиленная толщина и премиальное полимерное покрытие.</p><div class="specs"><span>0,50–0,70 мм</span><span>Бархат</span><span>Шёлк</span></div><a class="request" href="mailto:info@mc37.ru?subject=Профнастил%20Премиум">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/metal-tile-transparent-v2.png" alt="Металлочерепица премиум"></div><div class="product-meta"><small>Металлочерепица</small><h3>МЧ 0,45–0,55</h3><p>Выразительный профиль и стойкий насыщенный цвет.</p><div class="specs"><span>0,45–0,55 мм</span><span>Бархат</span><span>Шёлк</span></div><a class="request" href="mailto:info@mc37.ru?subject=Металлочерепица%20Премиум">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/sandwich-assembled-v1.png" alt="Профилированная сэндвич-панель премиум"></div><div class="product-meta"><small>ПСП</small><h3>ПСП 0,45–0,55</h3><p>Профилированная панель с премиальной облицовкой.</p><div class="specs"><span>0,45–0,55 мм</span><span>Бархат</span><span>Шёлк</span></div><a class="request" href="mailto:info@mc37.ru?subject=ПСП%20Премиум">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/drainage-transparent-v2.png" alt="Водосточная система НИКА"></div><div class="product-meta"><small>Водосточная система</small><h3>Металл НИКА</h3><p>Желоба, трубы и соединительные элементы одной системы.</p><div class="specs"><span>Металл НИКА</span><span>Комплект</span></div><a class="request" href="mailto:info@mc37.ru?subject=Водосток%20НИКА">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/fence-systems-v1.png" alt="Штакетник и 3D-забор премиум"></div><div class="product-meta"><small>Ограждения</small><h3>Штакетник и 3D-забор</h3><p>Премиальная комплектация ограждений для участка.</p><div class="specs"><span>Штакетник 0,45 / 0,50</span><span>Принт</span><span>Пруток Ø4 мм</span></div><a class="request" href="mailto:info@mc37.ru?subject=Ограждения%20Премиум">В корзину</a></div></article>
       </div></section>
       <section class="tier"><div class="tier-name">Стандарт</div><div class="products">
-        <article class="product"><div class="product-meta"><small>Профнастил МСГ</small><h3>Профнастил 0,40–0,70</h3><p>Универсальная комплектация для кровли, стен и ограждений.</p><div class="specs"><span>0,40–0,70 мм</span><span>ПЭ</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Металлочерепица</small><h3>МЧ 0,45–0,55</h3><p>Практичная металлическая кровля с покрытием ПЭ.</p><div class="specs"><span>0,45–0,55 мм</span><span>ПЭ</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>ПСП</small><h3>ПСП 0,45–0,55</h3><p>Сбалансированная панель для промышленного объекта.</p><div class="specs"><span>0,45–0,55 мм</span><span>ПЭ</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Комплектующие</small><h3>Водосток и снегозадержатели</h3><p>Металлическая система водоотведения и элементы безопасности.</p><div class="specs"><span>Водосток металл</span><span>НИКА</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Ограждения</small><h3>Штакетник и 3D-забор</h3><p>Стандартная комплектация металлических ограждений.</p><div class="specs"><span>Штакетник 0,40</span><span>Пруток Ø3,5 мм</span></div></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/profile-sheet-hero.png" alt="Профнастил стандарт"></div><div class="product-meta"><small>Профнастил МСГ</small><h3>Профнастил 0,40–0,70</h3><p>Универсальная комплектация для кровли, стен и ограждений.</p><div class="specs"><span>0,40–0,70 мм</span><span>ПЭ</span></div><a class="request" href="mailto:info@mc37.ru?subject=Профнастил%20Стандарт">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/metal-tile-transparent-v2.png" alt="Металлочерепица стандарт"></div><div class="product-meta"><small>Металлочерепица</small><h3>МЧ 0,45–0,55</h3><p>Практичная металлическая кровля с покрытием ПЭ.</p><div class="specs"><span>0,45–0,55 мм</span><span>ПЭ</span></div><a class="request" href="mailto:info@mc37.ru?subject=Металлочерепица%20Стандарт">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/sandwich-assembled-v1.png" alt="Профилированная сэндвич-панель стандарт"></div><div class="product-meta"><small>ПСП</small><h3>ПСП 0,45–0,55</h3><p>Сбалансированная панель для промышленного объекта.</p><div class="specs"><span>0,45–0,55 мм</span><span>ПЭ</span></div><a class="request" href="mailto:info@mc37.ru?subject=ПСП%20Стандарт">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/snow-guards-v1.png" alt="Водосток и снегозадержатели"></div><div class="product-meta"><small>Комплектующие</small><h3>Водосток и снегозадержатели</h3><p>Металлическая система водоотведения и элементы безопасности.</p><div class="specs"><span>Водосток металл</span><span>НИКА</span></div><a class="request" href="mailto:info@mc37.ru?subject=Комплектующие%20Стандарт">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/fence-systems-v1.png" alt="Штакетник и 3D-забор стандарт"></div><div class="product-meta"><small>Ограждения</small><h3>Штакетник и 3D-забор</h3><p>Стандартная комплектация металлических ограждений.</p><div class="specs"><span>Штакетник 0,40</span><span>Пруток Ø3,5 мм</span></div><a class="request" href="mailto:info@mc37.ru?subject=Ограждения%20Стандарт">В корзину</a></div></article>
       </div></section>
       <section class="tier"><div class="tier-name">Эконом</div><div class="products">
-        <article class="product"><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,35</h3><p>Базовое решение для хозяйственных и временных объектов.</p><div class="specs"><span>0,35 мм</span><span>ПЭ цинк</span></div></div></article>
-        <article class="product"><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,40</h3><p>Увеличенная толщина в экономичной комплектации.</p><div class="specs"><span>0,40 мм</span><span>ПЭ цинк</span></div></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/profile-sheet-hero.png" alt="Профнастил эконом 0,35"></div><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,35</h3><p>Базовое решение для хозяйственных и временных объектов.</p><div class="specs"><span>0,35 мм</span><span>ПЭ цинк</span></div><a class="request" href="mailto:info@mc37.ru?subject=Профнастил%20Эконом%200,35">В корзину</a></div></article>
+        <article class="product"><div class="product-visual"><img src="assets/profile-sheet-hero.png" alt="Профнастил эконом 0,40"></div><div class="product-meta"><small>Профнастил</small><h3>Профнастил 0,40</h3><p>Увеличенная толщина в экономичной комплектации.</p><div class="specs"><span>0,40 мм</span><span>ПЭ цинк</span></div><a class="request" href="mailto:info@mc37.ru?subject=Профнастил%20Эконом%200,40">В корзину</a></div></article>
       </div></section>
     </section>
 
@@ -272,7 +283,7 @@
   <footer id="contacts"><div class="footer-main"><h2>МС37</h2><div class="footer-links"><div><b>Продукция</b><a href="#catalog">Кровельные панели</a><a href="#catalog">Стеновые панели</a><a href="#catalog">Комплектующие</a></div><div><b>Контакты</b><a href="tel:+74932930330">+7 (4932) 930–330</a><a href="mailto:info@mc37.ru">info@mc37.ru</a></div></div></div><div class="legal"><span>© 2026 МС37</span><span>Информация на сайте не является публичной офертой</span></div></footer>
   <script>
     (()=>{
-      const story=document.querySelector('.roof-showcase')||document.querySelector('.motion-story'),roofStage=document.getElementById('roofStage'),layers=[...document.querySelectorAll('.layer-hotspot-zone')],chips=[...document.querySelectorAll('.layer-chip')],copies=[...document.querySelectorAll('.story-copy')];
+      const story=document.querySelector('.roof-showcase')||document.querySelector('.motion-story'),roofStage=document.getElementById('roofStage'),replayBtn=document.getElementById('replayStoryBtn'),layers=[...document.querySelectorAll('.layer-hotspot-zone')],chips=[...document.querySelectorAll('.layer-chip')],copies=[...document.querySelectorAll('.story-copy')];
       const layerGroups={'1':['1','2','4'],'5':['5','6','7']};
       const setLayer=layerId=>{
         if(!roofStage)return;
@@ -283,10 +294,32 @@
         chips.forEach(c=>c.classList.toggle('active',c.dataset.layer===activeId));
         copies.forEach(c=>c.classList.toggle('active',c.dataset.layer===activeId));
       };
+      const playSequence=()=>{
+        if(!roofStage)return;
+        roofStage.classList.remove('is-exploded','has-highlight');roofStage.classList.add('is-assembled');setLayer(null);
+        setTimeout(()=>{roofStage.classList.remove('is-assembled');roofStage.classList.add('is-exploded')},1000);
+      };
+      const toggleAssembly=()=>{
+        if(!roofStage)return;
+        setLayer(null);
+        if(roofStage.classList.contains('is-assembled')){
+          roofStage.classList.remove('is-assembled');roofStage.classList.add('is-exploded');
+        }else{
+          roofStage.classList.remove('is-exploded','has-highlight');roofStage.classList.add('is-assembled');
+        }
+      };
+      if('IntersectionObserver' in window){
+        const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){playSequence();obs.unobserve(e.target)}})},{threshold:.15});
+        if(story)obs.observe(story);
+      }else{playSequence()}
+      if(replayBtn)replayBtn.addEventListener('click',e=>{e.preventDefault();toggleAssembly()});
       layers.forEach(l=>{
         const id=l.dataset.layer;
-        l.addEventListener('keydown',event=>{
-          if(event.key==='Enter'||event.key===' '){event.preventDefault();setLayer(id)}
+        l.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setLayer(id);
+          }
         });
         l.addEventListener('mouseenter',()=>setLayer(id));
         l.addEventListener('mouseleave',()=>setLayer(null));
@@ -299,31 +332,8 @@
         c.addEventListener('click',e=>{e.stopPropagation();setLayer(id)});
       });
       if(story)story.addEventListener('pointermove',e=>{const rect=story.getBoundingClientRect();document.documentElement.style.setProperty('--mx',(e.clientX-rect.left)+'px');document.documentElement.style.setProperty('--my',(e.clientY-rect.top)+'px')},{passive:true});
-      const ralColors=[{name:'Графит · RAL 7024',hex:'#45494d',filter:'grayscale(1) brightness(.65) contrast(1.12)'},{name:'Вишня · RAL 3005',hex:'#681d2d',filter:'sepia(.9) saturate(3.1) hue-rotate(300deg) brightness(.72) contrast(1.08)'},{name:'Шоколад · RAL 8017',hex:'#44322d',filter:'sepia(1) saturate(1.7) hue-rotate(340deg) brightness(.58) contrast(1.05)'},{name:'Зелёный · RAL 6005',hex:'#214c3a',filter:'sepia(1) saturate(2.6) hue-rotate(82deg) brightness(.58) contrast(1.08)'},{name:'Белый · RAL 9003',hex:'#f3f3ef',filter:'grayscale(1) brightness(1.35) contrast(.82)'}],zincColor=[{name:'Цинк',hex:'#b9bdc1',filter:'grayscale(1) brightness(1.12) contrast(.92)'}];
-      const productConfigs=[
-        {slug:'premium-profnastil',name:'Профнастил',thicknesses:['0,50','0,60','0,65','0,70','0,80'],coatings:['Бархат','Шёлк'],colors:ralColors},
-        {slug:'premium-metal-tile',name:'Металлочерепица',thicknesses:['0,45','0,50','0,55'],coatings:['Бархат','Шёлк'],colors:ralColors},
-        {slug:'premium-psp',name:'ПСП',thicknesses:['0,45','0,50','0,55'],coatings:['Бархат','Шёлк'],colors:ralColors},
-        {slug:'premium-drainage',name:'Водосток НИКА',thicknesses:[],coatings:['Металл НИКА'],colors:ralColors},
-        {slug:'premium-fencing',name:'Штакетник и 3D-забор',thicknesses:['0,45','0,50'],coatings:['ПЭ','Принт'],colors:ralColors},
-        {slug:'standard-profnastil',name:'Профнастил',thicknesses:['0,35','0,40 МСГ','0,40','0,45','0,50','0,60','0,65','0,70','0,80'],coatings:['ПЭ','Zn'],colors:ralColors},
-        {slug:'standard-metal-tile',name:'Металлочерепица',thicknesses:['0,40','0,45','0,50'],coatings:['ПЭ','Супер'],colors:ralColors},
-        {slug:'standard-psp',name:'ПСП',thicknesses:['0,45','0,50','0,55'],coatings:['ПЭ'],colors:ralColors},
-        {slug:'standard-accessories',name:'Водосток и снегозадержатели',thicknesses:[],coatings:['Металл НИКА'],colors:ralColors},
-        {slug:'standard-fencing',name:'Штакетник и 3D-забор',thicknesses:['0,40','0,45'],coatings:['ПЭ'],colors:ralColors},
-        {slug:'economy-profnastil-035',name:'Профнастил',thicknesses:['0,35'],coatings:['ПЭ','Zn'],colors:ralColors},
-        {slug:'economy-profnastil-040',name:'Профнастил',thicknesses:['0,40 МСГ','0,40'],coatings:['ПЭ','Zn'],colors:ralColors}
-      ];
-      const makeGroup=(label,items,onSelect,className='variant-option')=>{const group=document.createElement('div'),head=document.createElement('div'),caption=document.createElement('span'),output=document.createElement('output'),options=document.createElement('div');group.className='variant-group';head.className='variant-label';caption.textContent=label;head.append(caption,output);options.className='variant-options';group.append(head,options);items.forEach((item,itemIndex)=>{const button=document.createElement('button');button.type='button';button.className=className+(itemIndex===0?' active':'');button.setAttribute('aria-pressed',itemIndex===0?'true':'false');if(className==='color-option'){button.style.setProperty('--swatch',item.hex);button.title=item.name;button.setAttribute('aria-label',`${label}: ${item.name}`)}else button.textContent=item;button.addEventListener('click',()=>{[...options.children].forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});button.classList.add('active');button.setAttribute('aria-pressed','true');output.value=className==='color-option'?item.name:item;onSelect(item)});options.append(button)});output.value=items.length?(className==='color-option'?items[0].name:items[0]):'';return{group,options,output}};
-      [...document.querySelectorAll('.product')].forEach((card,i)=>{const cfg=productConfigs[i],meta=card.querySelector('.product-meta'),heading=card.querySelector('h3'),specs=card.querySelector('.specs'),variantConfig=document.createElement('div'),note=document.createElement('p'),state={thickness:cfg.thicknesses[0]||'',coating:cfg.coatings[0]||'',color:cfg.colors[0]};
-        const update=()=>{heading.textContent=`${cfg.name}${state.thickness?' '+state.thickness+' мм':''}`;specs.replaceChildren();[state.thickness?`${state.thickness} мм`:'',state.coating,state.color?.name||''].filter(Boolean).forEach(value=>{const chip=document.createElement('span');chip.textContent=value;specs.append(chip)})};
-        const renderColors=(items)=>{colorGroup.options.replaceChildren();items.forEach((item,itemIndex)=>{const button=document.createElement('button');button.type='button';button.className='color-option'+(itemIndex===0?' active':'');button.style.setProperty('--swatch',item.hex);button.title=item.name;button.setAttribute('aria-label',`Цвет: ${item.name}`);button.setAttribute('aria-pressed',itemIndex===0?'true':'false');button.addEventListener('click',()=>{[...colorGroup.options.children].forEach(el=>{el.classList.remove('active');el.setAttribute('aria-pressed','false')});button.classList.add('active');button.setAttribute('aria-pressed','true');state.color=item;colorGroup.output.value=item.name;update()});colorGroup.options.append(button)});state.color=items[0];colorGroup.output.value=items[0].name;paintProduct(items[0]);update()};
-        variantConfig.className='variant-config';note.className='selection-note';note.textContent='Выберите конкретные свойства позиции';meta.insertBefore(note,specs);meta.insertBefore(variantConfig,specs);
-        if(cfg.thicknesses.length){const thicknessGroup=makeGroup('Толщина',cfg.thicknesses,value=>{state.thickness=value;update()});variantConfig.append(thicknessGroup.group)}
-        const coatingGroup=makeGroup('Покрытие',cfg.coatings,value=>{state.coating=value;renderColors(value==='Zn'?zincColor:cfg.colors)});variantConfig.append(coatingGroup.group);const colorGroup=makeGroup('Цвет',cfg.colors,item=>{state.color=item;update()},'color-option');variantConfig.append(colorGroup.group);if(state.coating==='Zn')renderColors(zincColor);
-        update();
-      });
     })();
   </script>
+  <script src="static/js/main.js"></script>
 </body>
 </html>
