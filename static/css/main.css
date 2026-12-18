@@ -854,3 +854,12 @@ footer {
     transform: none;
   }
 }
+
+.calc-shortcut { display: none; }
+@media (max-width: 860px) {
+  .header nav { display: none; }
+  .calc-shortcut { display: inline-block; font-size: 12px; padding-right: 6px; }
+}
+@media (max-width: 355px) {
+  .header-btn-cart span:not(.cart-count) { display: none; }
+}

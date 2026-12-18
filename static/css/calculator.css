@@ -1,0 +1,1260 @@
+﻿/* ============================================================
+   MSG BRAND IDENTITY (ГК «М-СЕРВИС» / КРОВЛЯ 2.0)
+   Design System & Calculator Stylesheet
+   ============================================================ */
+
+:root {
+  /* Фирменная палитра MSG */
+  --primary: #C81E2B;            /* Основной синий MSG (Pantone 2728, RGB 46, 73, 187) */
+  --primary-hover: #A31621;      /* Насыщенный синий при наведении */
+  --primary-dark: #7F1D1D;       /* Тёмно-синий для активных состояний */
+  --primary-light: #FEF2F2;      /* Светлый синий фон для активных карточек */
+  --primary-subtle: #F9FAFB;     /* Нежный фоновый оттенок */
+  --primary-border: #FCA5A5;     /* Светло-синяя граница */
+
+  /* Фирменные цвета подразделений (Брендбук) */
+  --brand-fuchsia: #B8215E;      /* Кровля 2.0 (Pantone 214, RGB 184, 33, 94) */
+  --brand-fuchsia-light: #FDF2F8;
+  --brand-fuchsia-border: #FBCFE8;
+
+  --brand-saffron: #4B5563;      /* MSG Свет / Шафран (Pantone 3175, RGB 239, 157, 47) */
+  --brand-orange: #E04F11;       /* Техстройпроект (Pantone 1655, RGB 224, 79, 17) */
+  --brand-aquamarine: #6AC0DD;   /* СК-настил (Pantone 311, RGB 106, 192, 221) */
+  --brand-turquoise: #539486;    /* Строительные конструкции (Pantone 7473) */
+  --brand-gray: #687B88;         /* Бетон сервис (Pantone 5415) */
+
+  /* Нейтральные тона и поверхности */
+  --background: #F3F4F6;         /* Фоновый цвет страницы */
+  --surface: #FFFFFF;            /* Поверхность карточек */
+  --surface-alt: #F9FAFB;        /* Альтернативная поверхность */
+  --surface-hover: #F3F4F6;
+
+  --text-main: #1F2937;          /* Основной текст */
+  --text-muted: #6B7280;         /* Приглушенный текст */
+  --text-light: #FFFFFF;         /* Белый текст */
+
+  --border: #E5E7EB;             /* Стандартная граница */
+  --border-focus: #C81E2B;
+
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-sm: 6px;
+
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow: 0 4px 20px rgba(200, 30, 43, 0.08);
+  --shadow-hover: 0 10px 28px rgba(200, 30, 43, 0.14);
+  --shadow-card-active: 0 6px 18px rgba(200, 30, 43, 0.16);
+
+  --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  --transition: all 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Базовые стили */
+* {
+  box-sizing: border-box;
+}
+
+.calc-page-wrap {
+  font-family: var(--font-family);
+  background-color: var(--background);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 96px 12px 60px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.calc-container {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* ============================================================
+   1. ШАГИ НАВИГАЦИИ (STEPPER)
+   ============================================================ */
+.steps-nav {
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.step-indicator {
+  flex: 1;
+  min-width: 170px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-right: 1px solid var(--border);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  background: var(--surface);
+  transition: var(--transition);
+  user-select: none;
+}
+
+.step-indicator:last-child {
+  border-right: none;
+}
+
+.step-indicator:hover {
+  background: var(--primary-subtle);
+}
+
+.step-indicator.active {
+  background: var(--primary-light);
+  border-bottom-color: var(--primary);
+}
+
+.step-indicator.completed .step-number {
+  background: var(--brand-saffron);
+  border-color: var(--brand-saffron);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(75, 85, 99, 0.30);
+}
+
+.step-number {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: var(--transition);
+}
+
+.step-indicator.active .step-number {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--text-light);
+  box-shadow: 0 2px 8px rgba(200, 30, 43, 0.35);
+}
+
+.step-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.step-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.step-indicator.active .step-label {
+  color: var(--primary);
+}
+
+.step-desc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ============================================================
+   3. ОСНОВНОЙ КОНТЕНТ ШАГОВ
+   ============================================================ */
+.calc-body {
+  padding: 32px;
+}
+
+.step-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.step-content.active {
+  display: block;
+  opacity: 1;
+  animation: fadeIn 0.35s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calc-container h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+/* ============================================================
+   4. СЕТКА ВЫБОРА КАРТОЧЕК (ROOF TYPES, MATERIALS, PROFILES)
+   ============================================================ */
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.card-radio {
+  position: relative;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.card-radio:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.card-radio.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-card-active);
+}
+
+.card-radio img {
+  width: 100%;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 6px;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.08));
+  transition: transform 0.2s ease;
+}
+
+.card-radio:hover img {
+  transform: scale(1.04);
+}
+
+.card-radio span {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.card-radio.active span {
+  color: var(--primary);
+}
+
+/* Сетка и карточки выбора толщины металла */
+.thickness-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.thickness-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+}
+
+.thickness-card:hover {
+  border-color: var(--primary-border);
+  background: var(--primary-subtle);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.thickness-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-card-active);
+}
+
+.thickness-val {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+.thickness-card.active .thickness-val {
+  color: var(--primary);
+}
+
+/* Профили на Шаге 2 */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 16px 12px;
+  gap: 10px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.profile-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.profile-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-card-active);
+}
+
+.profile-card .profile-thumb {
+  width: 100%;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-card .profile-thumb svg,
+.profile-card .profile-thumb img {
+  max-width: 100%;
+  max-height: 75px;
+}
+
+.profile-card span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+.profile-card.active span {
+  color: var(--primary);
+}
+
+.profile-card small {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #C81E2B;
+  background: #FEF2F2;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #FCA5A5;
+}
+
+/* ============================================================
+   6. ПАЛИТРА ВЫБОРА ЦВЕТОВ
+   ============================================================ */
+.color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.color-swatch {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #FFFFFF;
+  outline: 2px solid transparent;
+  transition: transform 0.2s, outline-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.color-swatch:hover {
+  transform: scale(1.15);
+  outline-color: var(--primary-border);
+  box-shadow: 0 4px 12px rgba(200, 30, 43, 0.25);
+  z-index: 10;
+}
+
+.color-swatch.active {
+  outline-color: var(--primary);
+  transform: scale(1.18);
+  box-shadow: 0 4px 12px rgba(200, 30, 43, 0.35);
+  z-index: 10;
+}
+
+/* Tooltip цвета */
+.color-swatch::before {
+  content: attr(data-title);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: #1F2937;
+  color: #F9FAFB;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease-out;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 20;
+}
+
+.color-swatch::after {
+  content: '';
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  border: 5px solid transparent;
+  border-top-color: #1F2937;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease-out;
+  z-index: 20;
+}
+
+.color-swatch:hover::before,
+.color-swatch:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================
+   7. ПОЛЯ ВВОДА РАЗМЕРОВ И ФОРМЫ
+   ============================================================ */
+.dimensions-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.dimensions-inputs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.accessory-extra-dimensions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.form-group input[type="number"],
+.form-group input[type="text"],
+.form-group input[type="tel"],
+.form-group input[type="email"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--surface);
+  transition: var(--transition);
+  text-align: left;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(200, 30, 43, 0.12);
+  background: #FFFFFF;
+}
+
+/* Чекбоксы дополнительных опций */
+.options-group {
+  padding: 18px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-group:last-child {
+  margin-bottom: 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-group span {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+/* ============================================================
+   8. ПЛАВАЮЩЕЕ 3D ОКНО ПРЕВЬЮ
+   ============================================================ */
+.floating-preview {
+  position: fixed;
+  top: 100px;
+  right: 40px;
+  width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
+  border-radius: var(--radius);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.floating-preview:hover {
+  box-shadow: 0 20px 44px rgba(200, 30, 43, 0.2);
+}
+
+.floating-preview-header {
+  padding: 10px 16px;
+  background: linear-gradient(135deg, #7F1D1D 0%, #C81E2B 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: grab;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.floating-preview-header:active {
+  cursor: grabbing;
+}
+
+.fp-icon {
+  font-size: 14px;
+}
+
+.fp-title {
+  flex: 1;
+}
+
+.fp-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+}
+
+.preview-container {
+  background: #F9FAFB;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  overflow: hidden;
+}
+
+.preview-container svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 220px;
+}
+
+/* SVG Элементы крыши */
+.svg-shape {
+  fill: rgba(200, 30, 43, 0.1);
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.roof-main { stroke: #FFFFFF; stroke-width: 1.5; stroke-linejoin: round; }
+.roof-side { stroke: #FFFFFF; stroke-width: 1.5; stroke-linejoin: round; }
+.roof-dark { stroke: #FFFFFF; stroke-width: 1.5; stroke-linejoin: round; }
+.wall-front { fill: #E5E7EB; stroke: #94A3B8; }
+.wall-side  { fill: #D1D5DB; stroke: #94A3B8; }
+
+.dim-line {
+  stroke: #1E293B;
+  stroke-width: 1.5;
+  stroke-dasharray: 4;
+}
+
+.dim-text {
+  fill: #1F2937;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+/* ============================================================
+   9. ШАГ 3: СКАТЫ И РАСКЛАДКА ЛИСТОВ
+   ============================================================ */
+.layout-step-grid {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+  align-items: start;
+}
+
+.layout-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.slope-card {
+  background: var(--surface);
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.slope-card:hover {
+  border-color: var(--primary-border);
+}
+
+.slope-card.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-card-active);
+}
+
+.slope-card h4 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.slope-card .form-group {
+  margin-bottom: 10px;
+}
+
+.slope-card input {
+  width: 100%;
+}
+
+.layout-stats-panel {
+  padding: 14px 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.layout-stat-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+}
+
+.layout-stat-row:last-child {
+  border-bottom: none;
+}
+
+.layout-stat-row span:first-child {
+  color: var(--text-muted);
+}
+
+.layout-stat-row span:last-child {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.layout-canvas-wrap {
+  background: #F9FAFB;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 480px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.layout-canvas-wrap svg {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+}
+
+.layout-sheet {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 0.6;
+  opacity: 0.7;
+}
+
+.layout-label {
+  font-size: 8px;
+  fill: var(--text-muted);
+  font-family: var(--font-family);
+  text-anchor: middle;
+}
+
+/* ============================================================
+   10. ШАГ 4: ДОБОРНЫЕ ЭЛЕМЕНТЫ
+   ============================================================ */
+.accessory-requirements {
+  margin: 0 0 24px;
+  padding: 18px 22px;
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius);
+  background: var(--primary-subtle);
+}
+
+.accessory-requirements h4 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.acc-rec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.acc-rec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--primary-border);
+  gap: 16px;
+}
+
+.acc-rec-row:last-child {
+  border-bottom: none;
+}
+
+.acc-rec-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.acc-rec-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.acc-rec-product {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.acc-rec-val {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--primary);
+  white-space: nowrap;
+  text-align: right;
+}
+
+.accessory-calc-note {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.accessories-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 4px 8px 4px 2px;
+}
+
+.accessories-group {
+  flex-shrink: 0;
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.accessories-group:hover {
+  border-color: var(--primary-border);
+}
+
+.accessories-group-title {
+  margin: 0;
+  padding: 13px 18px;
+  background: var(--surface-alt);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: var(--transition);
+  border: none;
+  min-height: 48px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.accessories-group-title:hover {
+  background: var(--primary-light);
+}
+
+.accessories-group-title:hover .acc-group-name {
+  color: var(--primary);
+}
+
+.accessories-group.open .accessories-group-title {
+  background: var(--primary-light);
+  border-bottom: 1.5px solid var(--primary-border);
+}
+
+.accessories-group.open .acc-group-name {
+  color: var(--primary);
+}
+
+.acc-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.acc-group-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  transition: color 0.2s;
+}
+
+.acc-toggle-icon {
+  display: inline-block;
+  font-size: 11px;
+  transition: transform 0.2s;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.accessories-group.open .acc-toggle-icon {
+  transform: rotate(90deg);
+}
+
+.acc-count-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #E5E7EB;
+  color: #475569;
+  padding: 3px 10px;
+  border-radius: 12px;
+  transition: var(--transition);
+}
+
+.accessories-group.open .acc-count-badge {
+  background: var(--primary);
+  color: #FFFFFF;
+}
+
+.acc-group-body {
+  display: none;
+  padding: 14px 18px;
+  background: #FFFFFF;
+}
+
+.accessories-group.open .acc-group-body {
+  display: block;
+}
+
+.accessory-item {
+  padding: 11px 16px;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  transition: var(--transition);
+}
+
+.accessory-item:hover {
+  border-color: var(--primary-border);
+  background: #FFFFFF;
+}
+
+.accessory-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.accessory-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.acc-name {
+  flex: 1;
+  color: var(--text-main);
+}
+
+.acc-unit-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--primary-light);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  padding: 2px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: var(--transition);
+}
+
+.acc-unit-badge.selected {
+  background: #FEF2F2;
+  color: #C81E2B;
+  border-color: #FCA5A5;
+}
+
+.acc-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding-left: 30px;
+  font-size: 13px;
+}
+
+.acc-qty-row input {
+  width: 90px;
+  padding: 6px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.acc-qty-row input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(200, 30, 43, 0.12);
+}
+
+/* ============================================================
+   11. ШАГ 5: ИТОГОВЫЙ РАСЧЕТ И СПЕЦИФИКАЦИЯ
+   ============================================================ */
+.results-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.results-header h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.results-total-volume {
+  text-align: right;
+}
+
+.results-volume-value {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.results-volume-caption {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 0;
+  border-bottom: none;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+#res-acc-details h4 {
+  margin: 14px 0 6px !important;
+  font-size: 14.5px;
+}
+
+.result-label {
+  color: var(--text-muted);
+}
+
+.result-value {
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Предупреждение о неполном расчёте */
+.calc-notice {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: #FEF2F2;
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  color: #7F1D1D;
+  line-height: 1.5;
+}
+
+.calc-notice p {
+  margin: 0;
+}
+
+/* Блок добавления расчёта в корзину */
+.add-to-cart-block {
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--primary-subtle);
+  border: 1.5px solid var(--primary-border);
+  border-radius: var(--radius);
+}
+
+.add-to-cart-block h4 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.add-to-cart-subtitle {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.add-to-cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-add-cart.is-added {
+  background: linear-gradient(135deg, #15803d 0%, #166534 100%);
+  box-shadow: 0 4px 12px rgba(21, 128, 61, 0.28);
+}
+
+.btn-add-cart.is-added:hover {
+  background: linear-gradient(135deg, #166534 0%, #14532d 100%);
+  box-shadow: 0 6px 16px rgba(21, 128, 61, 0.36);
+}
+
+.contact-feedback-msg {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.contact-feedback-msg.success {
+  background: #F3F4F6;
+  border: 1px solid #9CA3AF;
+  color: #1F2937;
+}
+
+.contact-feedback-msg.error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+/* ============================================================
+   12. КНОПКИ ДЕЙСТВИЙ (BUTTONS)
+   ============================================================ */
+.calc-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  padding: 11px 26px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: var(--text-light);
+  box-shadow: 0 4px 12px rgba(200, 30, 43, 0.28);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary-dark) 100%);
+  box-shadow: 0 6px 16px rgba(200, 30, 43, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--surface-alt);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: #E5E7EB;
+  border-color: #D1D5DB;
+}
+
+/* ============================================================
+   13. АДАПТИВНОСТЬ (RESPONSIVE DESIGN)
+   ============================================================ */
+@media (max-width: 860px) {
+  .calc-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .calc-header-contact {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .calc-body {
+    padding: 20px 16px;
+  }
+
+  .layout-step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-preview {
+    position: static;
+    width: 100%;
+    margin-bottom: 20px;
+  }
+}
