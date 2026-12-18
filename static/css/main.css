@@ -73,6 +73,13 @@ button {
   font-size: 12px;
 }
 
+.logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
 .header nav {
   display: flex;
   gap: 28px;
