@@ -11,7 +11,7 @@
   --radius-lg: 18px;
   --radius-md: 14px;
   --radius-pill: 999px;
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: Roboto, Arial, sans-serif;
   color: var(--ink);
   background: var(--bg-page);
 }

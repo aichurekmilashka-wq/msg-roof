@@ -33,7 +33,7 @@
   base.before(top);
   base.className = 'ms-head';
   base.innerHTML = `<div class="ms-wrap">
-    <a class="ms-logo" href="${home}#top"><img src="${root}static/images/msg-roof.svg?v=red" alt="МСГ Кровля"></a>
+    <a class="ms-logo" href="${home}#top"><img src="${root}static/images/msg-roof.svg?v=krov1" alt="MSG КРОВ"></a>
     <nav><button data-show="offer">Продукция ${icon('down')}</button>${nav}</nav>
     <button data-show="lookup" aria-label="Поиск">${icon('search')}</button>
     <a class="bag" href="${root}cart.html" aria-label="Корзина">${icon('cart')}<span class="cart-count">0</span></a>
@@ -80,7 +80,7 @@
     const footer=document.createElement('footer');
     footer.className='ms-foot';
     footer.id='contacts';
-    footer.innerHTML=`<div><a href="${home}#top"><img width="112" src="${root}static/images/msg-roof.svg?v=red" alt="МСГ Кровля"></a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты и карта</a></div>
+    footer.innerHTML=`<div><a href="${home}#top"><img width="112" src="${root}static/images/msg-roof.svg?v=krov1" alt="MSG КРОВ"></a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты и карта</a></div>
       <div><b>Продукция</b>${types.map(([id,name])=>`<a href="${root}${id}.html">${name}</a>`).join('')}<a href="${root}accessories.html">Доборные элементы</a></div>
       <div><b>Покупателям</b>${serviceLinks}<a href="${root}business.html">Для бизнеса</a></div>
       <div><b>Отдел продаж</b><a href="tel:+74932930330">+7 (4932) 930-330</a><a href="mailto:info@msg37.ru">info@msg37.ru</a><a href="${root}calculator.html">Калькулятор</a><a href="${root}cart.html">Корзина</a><a href="${root}checkout.html">Заявка на расчёт</a></div>

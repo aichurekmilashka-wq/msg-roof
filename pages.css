@@ -20,7 +20,7 @@
 .sheet .credit,.hint{color:#575f67;margin:18px 0 28px;font-size:15px}
 .project{grid-template-columns:1fr auto;align-items:center}
 .project small,.office small{color:#62686f;font-size:14px}
-.project b,.stats b{font:700 clamp(38px,4vw,76px)/1.1 Roof;color:#cd1727}
+.project b,.stats b{font:700 clamp(38px,4vw,76px)/1.1 Roboto,Arial,sans-serif;color:#cd1727}
 .project h2,.office h2{margin:10px 0 14px}
 .photo-row{margin-top:48px;grid-template-columns:1fr 1fr}
 .photo-row h2{margin-bottom:20px}
@@ -30,8 +30,8 @@
 .catalog-grid,.extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:12px 0 42px}
 .catalog-grid a,.extras article{border:1px solid #dfe1e4;padding:22px;display:flex;flex-direction:column;transition:border-color .2s}
 .catalog-grid img,.extras img{width:100%;height:clamp(130px,13vw,236px);object-fit:contain;margin-bottom:20px}
-.catalog-grid span{font:700 clamp(22px,1.9vw,34px)/1.2 Roof}
-.catalog-grid span:after{content:'→';float:right;color:#d71920;font-family:Arial}
+.catalog-grid span{font:700 clamp(22px,1.9vw,34px)/1.2 Roboto,Arial,sans-serif}
+.catalog-grid span:after{content:'→';float:right;color:#d71920;font-family:Roboto,Arial,sans-serif}
 .catalog-grid a:hover{border-color:#d71920}
 .primary,.outline{display:inline-flex;justify-content:center;align-items:center;border:1px solid #1e2125;border-radius:3px;font-weight:bold;font-size:15px;padding:12px 20px;line-height:1.35;min-height:46px}
 .primary{color:white;background:#d71927;border-color:transparent}
@@ -43,7 +43,7 @@
 #map iframe{width:100%;height:465px;border:none}
 .office{border-top:1px solid #dadde1;padding-top:22px}
 .office .shortcut{margin-top:16px}
-.sheet :is(input,textarea,select){display:block;font:400 16px/1.4 Arial;color:#222;width:100%;min-width:0;background:white;min-height:48px;border:1px solid #aeb5bc;border-radius:3px;padding:11px}
+.sheet :is(input,textarea,select){display:block;font:400 16px/1.4 Roboto,Arial,sans-serif;color:#222;width:100%;min-width:0;background:white;min-height:48px;border:1px solid #aeb5bc;border-radius:3px;padding:11px}
 .sheet label{display:grid;gap:7px;min-width:0;font-size:15px;font-weight:bold}
 .filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:20px;align-items:end;background:#f3f5f7;padding:24px;margin:8px 0 26px}
 .filter button{height:48px}
@@ -59,7 +59,7 @@
 #err{color:#a41625}
 .basket,#review{background:#f3f5f7;padding:clamp(22px,3vw,44px)}
 .basket{max-height:70vh;overflow:auto}
-#lines p,#review pre{padding:18px 0;border-bottom:1px solid #ccd1d5;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 Arial}
+#lines p,#review pre{padding:18px 0;border-bottom:1px solid #ccd1d5;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 Roboto,Arial,sans-serif}
 #review p{margin:18px 0}
 #review .shortcut{margin:24px 0}
 @media(max-width:1000px){
