@@ -1,0 +1,36 @@
+@font-face {
+  font-family: Roboto;
+  src: url("media/roboto-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+html,body,button,input,textarea,select,option,pre,svg text {
+  font-family: Roboto, Arial, sans-serif;
+}
+input::file-selector-button { font-family: inherit }
+body { font-weight: 400 }
+h1,body .copy h1 { font-weight: 800 }
+h2,h3 { font-weight: 700 }
+h1,h2,h3,.stats b,.project b,.catalog-grid span,.ms-types a { font-stretch: 93% }
+.scene-intro h1 { letter-spacing: -.042em;line-height: 1.06 }
+.scene-info h2,.scene-bar h2 { font-stretch: 90%;letter-spacing: -.034em }
+.scene-index { font-weight: 400;font-variant-numeric: tabular-nums }
+.scene-index strong { font-weight: 750 }
+.intro-page p,.copy .lead { font-weight: 300 }
+.info p { font-weight: 350 }
+.scene-info p,.intro-page .credit,.breadcrumb,.ms-foot small { font-weight: 400 }
+.scene-choices button,.ms-types a { font-weight: 600 }
+.ms-types a { text-align:center;min-width:0 }
+.ms-types span { max-width:100% }
+@media (max-width: 700px) {
+  .ms-types span,.catalog-grid span { font-size:clamp(12px,3.55vw,19px);font-stretch:90% }
+}
+@media (min-width:701px) and (max-width:800px) {
+  .ms-types a { font-size: 1.94vw }
+}
+@media (max-width:480px) {
+  .catalog-title h2 { font-size:6.1vw;letter-spacing:-.04em }
+  .catalog-title a { white-space:nowrap;gap:4px;font-size:clamp(11px,3.2vw,13px) }
+}

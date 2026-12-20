@@ -25,8 +25,8 @@
 .showroom svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .scene-info a svg{transition:transform .2s}
 .scene-info a:hover svg{transform:translateX(5px)}
-.scene-index{display:flex;align-items:center;font:17px Roof,Arial;color:#6b7079;word-spacing:3px}
-.scene-index strong{font:23px Roof,Arial;color:var(--ink)}
+.scene-index{display:flex;align-items:center;font:17px Roboto,Arial,sans-serif;color:#6b7079;word-spacing:3px}
+.scene-index strong{font:23px Roboto,Arial,sans-serif;color:var(--ink)}
 .scene-play{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
 .scene-play:hover{color:var(--accent)}
 .scene-index .scene-play svg{width:16px;stroke-width:2.4}

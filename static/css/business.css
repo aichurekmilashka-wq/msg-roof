@@ -342,7 +342,7 @@
   background: #f6f7f9;
   padding: 12px;
   border-radius: 12px;
-  font: 400 12px/1.55 Inter, "Segoe UI", sans-serif;
+  font: 400 12px/1.55 Roboto, Arial, sans-serif;
   color: var(--ink, #13161b);
 }
 
@@ -442,7 +442,7 @@
   border-radius: 12px;
   border: 1px solid rgba(19, 22, 27, 0.15);
   background: #fbfcfd;
-  font: 500 14px Inter, "Segoe UI", sans-serif;
+  font: 500 14px Roboto, Arial, sans-serif;
   color: var(--ink, #13161b);
   transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
