@@ -1,80 +1,42 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <link rel="icon" href="data:,">
-  <meta name="robots" content="noindex">
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="МС37 — интерактивный подбор кровельных сэндвич-панелей и комплектующих.">
-  <title>МС37 — материал становится системой</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link rel="stylesheet" href="static/css/main.css?v=7">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Кровля и фасады MSG. Подбор металлочерепицы, профнастила, сэндвич-панелей, водостоков и ограждений. Расчёт кровли по размерам.">
+<title>MSG Кровля — кровельные и фасадные материалы</title>
+<link rel="preload" href="media/condensed.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="home.css">
 </head>
-<body>
-
-<header class="header">
-  <a class="logo" href="#top"><img class="logo-img" src="static/images/krovlya-color.png" alt="МС37"></a>
-  <nav>
-    <a href="#story">Как устроен материал</a>
-    <a href="#catalog">Продукция</a>
-    <a href="calculator.html">Калькулятор</a>
-    <a href="#benefits">Производство</a>
-    <a href="#contacts">Контакты</a>
-  </nav>
-  <div class="header-actions">
-    <a class="calc-shortcut" href="calculator.html">Калькулятор</a>
-    <a class="header-btn header-btn-cart" href="cart.html" aria-label="Корзина">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <path d="M16 10a4 4 0 0 1-8 0"></path>
-      </svg>
-      <span>Корзина</span>
-      <span class="cart-count">0</span>
-    </a>
-    <a class="header-btn header-btn-b2b" href="business.html" data-b2b-pill title="Покупайте как юрлицо — реквизиты и счета с НДС">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-      </svg>
-      <span class="b2b-pill-dot" aria-hidden="true"></span>
-      <span class="b2b-pill-text" data-b2b-pill-label>Как юрлицо</span>
-    </a>
-    </div>
-</header>
-
-<main id="top">
-  <section class="hero-video" id="story" aria-label="Кровельный пирог — восемь слоёв">
-    <div class="hero-video-stage">
-      <video
-        id="hero-story-video"
-        class="hero-video-player"
-        autoplay
-        muted
-        playsinline
-        preload="auto"
-      >
-        <source src="MSG_Krovlya_RU.mp4" type="video/mp4">
-        Кровельный пирог: металлочерепица, обрешётка, гидроизоляция, утеплитель, стропила и пароизоляция.
-      </video>
-    </div>
-  </section>
-
-  <!-- Catalog Section -->
-  <section class="catalog" id="catalog">
-    <div class="catalog-head">
-      <div>
-        <p class="eyebrow">Товарная сетка МС37</p>
-        <h2>Выберите<br>комплектацию.</h2>
-      </div>
-      <p>Три уровня собраны по вашей товарной сетке. Толщину, цвет, длину и доступность партии менеджер подтвердит перед расчётом.</p>
-    </div>
-
-
-    <section class="tier">
+<body class="front">
+<header></header>
+<main>
+<section class="showcase" aria-label="Решения MSG">
+<div class="frames">
+<img src="media/roof.webp" alt="Графитовая металлочерепица на крыше загородного дома" fetchpriority="high">
+<img src="media/hall.webp" alt="Промышленное здание с фасадом из профлиста" hidden>
+<img src="media/steel.webp" alt="Профилирование листовой стали" hidden>
+</div>
+<div class="copy-slide" aria-live="polite">
+<div class="kicker">Производитель кровельных материалов</div>
+<h1>Кровля и фасады<br>из стали</h1>
+<a class="action" href="#catalog"><span>Смотреть продукцию</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a>
+</div>
+<div class="controls">
+<div class="scale"><strong>01</strong><div><i></i></div>03</div>
+<button aria-label="Предыдущий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+<button aria-label="Следующий слайд"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></button>
+</div>
+</section>
+<section id="catalog">
+<div class="catalog-title"><h2>Наша продукция</h2><a href="#all">Весь каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+<div id="categories" class="ms-types"></div>
+<div id="selection" hidden>
+<div class="catalog-title"><h2 id="category-name"></h2><button id="reset">Все категории ↑</button></div>
+<div class="grade"></div>
+<div class="listing">    <section class="tier">
       <div class="tier-name">Премиум</div>
       <div class="products">
 
@@ -131,7 +93,7 @@
             </div>
           </a>
           <div class="product-meta">
-            <small>ПСП</small>
+            <small>Сэндвич-панель</small>
             <h3>ПСП 0,45–0,55</h3>
             <p>Профилированная панель с премиальной облицовкой.</p>
             <div class="specs">
@@ -247,7 +209,7 @@
             </div>
           </a>
           <div class="product-meta">
-            <small>ПСП</small>
+            <small>Сэндвич-панель</small>
             <h3>ПСП 0,45–0,55</h3>
             <p>Сбалансированная панель для промышленного объекта.</p>
             <div class="specs">
@@ -355,65 +317,35 @@
       </div>
     </section>
 
-  </section>
-
-  <!-- Benefits Section -->
-  <section class="benefits" id="benefits">
-    <div>
-      <p class="eyebrow">Производство МС37</p>
-      <h2>От металла<br>до объекта.</h2>
-    </div>
-    <div class="benefit-grid">
-      <article class="benefit">
-        <b>01</b>
-        <h3>Раскрой в размер</h3>
-        <p>Производим листы по спецификации, чтобы уменьшить стыки и отходы.</p>
-      </article>
-      <article class="benefit">
-        <b>02</b>
-        <h3>Полная комплектация</h3>
-        <p>Собираем кровлю вместе с водостоком, изоляцией и доборными элементами.</p>
-      </article>
-      <article class="benefit">
-        <b>03</b>
-        <h3>Контроль партии</h3>
-        <p>Проверяем толщину, цвет, маркировку и состав поставки.</p>
-      </article>
-      <article class="benefit">
-        <b>04</b>
-        <h3>Доставка</h3>
-        <p>Согласуем транспорт и условия разгрузки длинномерного материала.</p>
-      </article>
-    </div>
-  </section>
+  </div></div></section>
+<section class="feature" id="ideas">
+<div class="example"><img src="media/roof.webp" alt="Пример сочетания кровли с деревянным фасадом"><div class="tint"></div></div>
+<div class="info"><h2>Цвет кровли</h2><p>Посмотрите, как меняется облик дома с разными оттенками металлочерепицы.</p>
+<div class="palette"></div><strong id="hue" aria-live="polite"></strong>
+<p class="notice">Цвет на экране может отличаться от образца металла.</p>
+<a class="action" href="#metal-tile">Выбрать металлочерепицу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
+</section>
+<section id="story" class="feature reverse">
+<div class="diagram"><img src="assets/roof-sandwich-exploded.png" loading="lazy" alt="Слои утеплённой скатной кровли в разрезе"><button type="button" class="view-mode" aria-pressed="false">Показать в сборе</button></div>
+<div class="info"><h2>Устройство кровли</h2><p>Как устроена тёплая крыша под металлочерепицей? Выберите слой, чтобы узнать его назначение.</p>
+<div class="keys"></div><p id="note" aria-live="polite"></p>
+<a class="action" href="calculator.html">Рассчитать кровлю <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></section>
+<section class="feature" id="benefits"><img loading="lazy" src="media/steel.webp" alt="Валки профилировочного стана">
+<div class="info"><h2>Производство</h2><p>Профилируем сталь и режем листы под размеры скатов. Перед отгрузкой проверяем толщину, цвет и маркировку партии.</p>
+<p>К кровле подбираем водостоки, изоляцию и доборные элементы. Дату доставки и условия разгрузки согласуем с вами.</p>
+<a class="action" href="#contacts">Связаться с нами <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div></section>
 </main>
-
 <footer id="contacts">
-  <div class="footer-main">
-    <h2>МС37</h2>
-    <div class="footer-links">
-      <div>
-        <b>Продукция</b>
-        <a href="#catalog">Кровельные панели</a>
-        <a href="#catalog">Стеновые панели</a>
-        <a href="#catalog">Комплектующие</a>
-      </div>
-      <div>
-        <b>Контакты</b>
-        <a href="tel:+74932930330">+7 (4932) 930–330</a>
-        <a href="mailto:info@mc37.ru">info@mc37.ru</a>
-      </div>
-    </div>
-  </div>
-  <div class="legal">
-    <span>© 2026 МС37</span>
-    <span>Информация на сайте не является публичной офертой</span>
-  </div>
+<div><a href="#top"><img src="static/images/krovlya-color.png" alt="MSG Кровля"></a></div>
+<div><b>Продукция</b><a href="#metal-tile">Металлочерепица</a><a href="#profnastil">Профнастил</a><a href="#psp">Сэндвич-панели</a><a href="#drainage">Водостоки</a><a href="#fencing">Ограждения</a></div>
+<div><b>Покупателям</b><a href="calculator.html">Калькулятор кровли</a><a href="business.html">Для бизнеса</a><a href="cart.html">Корзина</a></div>
+<div><b>Контакты</b><a href="tel:+74932930330">+7 (4932) 930-330</a><a href="mailto:info@mc37.ru">info@mc37.ru</a></div>
+<small>© 2026 MSG Кровля · Информация на сайте не является публичной офертой</small>
 </footer>
-
+<script src="site.js"></script>
 <script id="products-data" type="application/json">
-  [{"slug": "premium-profnastil", "name": "Профнастил", "heading": "Профнастил 0,50–0,70", "thicknesses": ["0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-psp", "name": "ПСП", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-drainage", "name": "Водосток НИКА", "heading": "Металл НИКА", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "premium-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,45", "0,50"], "coatings": ["ПЭ", "Принт"]}, {"slug": "standard-profnastil", "name": "Профнастил", "heading": "Профнастил 0,40–0,70", "thicknesses": ["0,35", "0,40 МСГ", "0,40", "0,45", "0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["ПЭ", "Zn"]}, {"slug": "standard-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,40", "0,45", "0,50"], "coatings": ["ПЭ", "Супер"]}, {"slug": "standard-psp", "name": "ПСП", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["ПЭ"]}, {"slug": "standard-accessories", "name": "Водосток и снегозадержатели", "heading": "Водосток и снегозадержатели", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "standard-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,40", "0,45"], "coatings": ["ПЭ"]}, {"slug": "economy-profnastil-035", "name": "Профнастил", "heading": "Профнастил 0,35", "thicknesses": ["0,35"], "coatings": ["ПЭ", "Zn"]}, {"slug": "economy-profnastil-040", "name": "Профнастил", "heading": "Профнастил 0,40", "thicknesses": ["0,40 МСГ", "0,40"], "coatings": ["ПЭ", "Zn"]}]
+  [{"slug": "premium-profnastil", "name": "Профнастил", "heading": "Профнастил 0,50–0,70", "thicknesses": ["0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-psp", "name": "Сэндвич-панель", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-drainage", "name": "Водосток НИКА", "heading": "Металл НИКА", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "premium-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,45", "0,50"], "coatings": ["ПЭ", "Принт"]}, {"slug": "standard-profnastil", "name": "Профнастил", "heading": "Профнастил 0,40–0,70", "thicknesses": ["0,35", "0,40 МСГ", "0,40", "0,45", "0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["ПЭ", "Zn"]}, {"slug": "standard-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,40", "0,45", "0,50"], "coatings": ["ПЭ", "Супер"]}, {"slug": "standard-psp", "name": "Сэндвич-панель", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["ПЭ"]}, {"slug": "standard-accessories", "name": "Водосток и снегозадержатели", "heading": "Водосток и снегозадержатели", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "standard-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,40", "0,45"], "coatings": ["ПЭ"]}, {"slug": "economy-profnastil-035", "name": "Профнастил", "heading": "Профнастил 0,35", "thicknesses": ["0,35"], "coatings": ["ПЭ", "Zn"]}, {"slug": "economy-profnastil-040", "name": "Профнастил", "heading": "Профнастил 0,40", "thicknesses": ["0,40 МСГ", "0,40"], "coatings": ["ПЭ", "Zn"]}]
 </script>
-<script src="static/js/main.js?v=3"></script>
-</body>
+<script src="static/js/main.js?v=4"></script>
+<script src="home.js"></script></body>
 </html>

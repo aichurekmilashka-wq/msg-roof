@@ -95,7 +95,7 @@
       if (card.dataset.configured === 'true') return;
       card.dataset.configured = 'true';
 
-      const cfg = productConfigs[i] || defaultProductConfigs[i];
+      const cfg = productConfigs.find(entry => entry.slug === card.dataset.slug) || productConfigs[i] || defaultProductConfigs[i];
       if (!cfg) return;
 
       const productUrl = card.dataset.url || `products/${cfg.slug}.html`;
@@ -317,17 +317,34 @@
         });
       };
 
+      // Match stored options before enabling changes to an existing cart line.
+      let restoring = false;
       const restoreQuantity = () => {
         try {
           const cart = JSON.parse(localStorage.getItem('mc37_cart_items') || '[]');
           const found = cart.find(item => item.slug === cfg.slug);
           cardQuantity = Number(found?.qty) || 0;
+          if (cardQuantity && Array.isArray(found.specs)) {
+            restoring = true;
+            for (const group of variantConfig.children) {
+              const option = [...group.querySelectorAll('button')].find(btn =>
+                found.specs.includes(btn.title || btn.textContent) ||
+                found.specs.includes(btn.textContent + ' мм'));
+              option?.click();
+            }
+            restoring = false;
+          }
           qtyCount.textContent = String(cardQuantity || 1);
           cartControl.classList.toggle('is-active', cardQuantity > 0);
         } catch (error) {
           console.warn('Could not restore product quantity', error);
         }
       };
+      variantConfig.addEventListener('click', event => {
+        if (!restoring && cardQuantity && event.target.closest('button')) {
+          syncCardToCartStorage(cardQuantity);
+        }
+      });
       restoreQuantity();
       if (i === 0) updateGlobalCartCount();
       window.addEventListener('pageshow', event => {
