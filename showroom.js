@@ -54,27 +54,47 @@
   const photo=get('.scene-photo img'),dots=get('.scene-dots'),holder=get('.scene-view');
   const preview=get('.scene-render img'),canvas=get('canvas'),dialog=get('dialog');
   const pad=n=>String(n).padStart(2,'0');
-  const previews=[];
-  tabs.forEach((tab,group)=>{
-    const pair=document.createElement('div');
-    pair.setAttribute('role','group');
-    pair.setAttribute('aria-label',tab.textContent);
-    get('.scene-pairs').append(pair);
-    scenes.slice(group*2,group*2+2).forEach(({photo,title},offset)=>{
-      const index=group*2+offset;
-      const btn=document.createElement('button');
-      btn.type='button';
-      btn.title=title.join(' ');
-      btn.setAttribute('aria-label',(index+1)+' из '+scenes.length+'. '+btn.title);
-      btn.onclick=()=>scene(index);
-      const thumb=new Image();
-      thumb.alt='';
-      thumb.src='media/preview/'+photo+'.webp';
-      btn.append(thumb);
-      pair.append(btn);
-      previews.push(btn);
-    });
+  const playback=get('.scene-play');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const interval=6000;
+  let paused=reduced.matches,visible=false,timer,holding=false;
+  const nextPhoto=new Image();
+  nextPhoto.fetchPriority='low';
+  function schedule(delay=interval){
+    clearTimeout(timer);
+    if(paused || !visible || document.hidden || dialog.open || holding)return;
+    if(hero.querySelector('.scene-dots :focus-visible,.scene-card canvas:focus-visible,.scene-info a:focus-visible'))return;
+    timer=setTimeout(()=>scene(current+1),delay);
+  }
+  function setPaused(value){
+    paused=value;
+    playback.dataset.paused=String(paused);
+    playback.title=paused?'Продолжить показ':'Приостановить показ';
+    playback.setAttribute('aria-label',playback.title);
+    playback.querySelector('path').setAttribute('d',paused?'M4 2l9 6-9 6Z':'M5 3v10M11 3v10');
+    hero.querySelectorAll('[aria-live]').forEach(el=>el.setAttribute('aria-live',paused?'polite':'off'));
+    schedule();
+  }
+  playback.onclick=()=>setPaused(!paused);
+  reduced.addEventListener('change',()=>setPaused(reduced.matches));
+  new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    schedule();
+  }).observe(hero);
+  document.addEventListener('visibilitychange',()=>schedule());
+  hero.addEventListener('pointerdown',()=>{
+    holding=true;
+    clearTimeout(timer);
   });
+  function release(){
+    if(!holding)return;
+    holding=false;
+    schedule();
+  }
+  window.addEventListener('pointerup',release);
+  window.addEventListener('pointercancel',release);
+  hero.addEventListener('focusin',()=>schedule());
+  hero.addEventListener('focusout',()=>queueMicrotask(()=>schedule()));
   let current=0,part=0,viewer;
   function select(index){
     const list=scenes[current].parts;
@@ -89,6 +109,7 @@
     preview.alt=name;
     preview.src='media/models/'+key+'.webp';
     if(viewer)viewer.show(key);
+    schedule(interval*2);
   }
   function align(){
     const {width:w,height:h}=dots.getBoundingClientRect();
@@ -106,7 +127,6 @@
     current=(index+scenes.length)%scenes.length;
     const data=scenes[current];
     tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===Math.floor(current/2))));
-    previews.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===current)));
     get('.scene-index strong').textContent=pad(current+1);
     get('.scene-total').textContent=pad(scenes.length);
     get('.scene-track div').style.width=100*(current+1)/scenes.length+'%';
@@ -125,6 +145,13 @@
     }));
     if(photo.complete)align();
     select(0);
+    if(!reduced.matches){
+      for(const el of [photo,get('h1'),get('.scene-card')]){
+        el.animate([{opacity:.4},{opacity:1}],{duration:350,easing:'ease-out'});
+      }
+    }
+    nextPhoto.src='media/'+scenes[(current+1)%scenes.length].photo+'.webp';
+    schedule();
   }
   photo.onload=align;
   new ResizeObserver(align).observe(photo);
@@ -140,10 +167,8 @@
     select(part+delta);
     dots.children[part].focus({preventScroll:true});
   });
-  get('.scene-pairs').onkeydown=e=>browse(e,delta=>{
-    scene(current+delta);
-    previews[current].focus({preventScroll:true});
-  });
+  get('.scene-steps').onkeydown=e=>browse(e,delta=>scene(current+delta));
+  get('.scene-choices').onkeydown=e=>browse(e,delta=>scene(current+delta));
   let start;
   dots.addEventListener('touchstart',e=>{start=e.touches[0];},{passive:true});
   dots.addEventListener('touchend',e=>{
@@ -156,6 +181,7 @@
   expand.onclick=()=>{
     dialog.insertBefore(holder,get('.scene-zoom'));
     dialog.showModal();
+    schedule();
   };
   get('.scene-bar button').onclick=()=>dialog.close();
   dialog.onclick=e=>{
@@ -166,8 +192,10 @@
     get('.scene-slot').append(holder);
     viewer?.reset();
     expand.focus({preventScroll:true});
+    schedule();
   };
   reset.hidden=get('.scene-zoom').hidden=true;
+  setPaused(paused);
   scene(0);
   function fallback(){
     viewer=null;
