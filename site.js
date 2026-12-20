@@ -19,14 +19,16 @@
     ['drainage','Водостоки','drainage-transparent-v2','желоба трубы снегозадержатели ника комплектующие'],
     ['fencing','Ограждения','fence-systems-v1','заборы штакетник 3d']
   ];
-  const categories = types.map(([id,name,photo]) => `<a href="${home}#${id}" data-kind="${id}"><img src="${root}assets/${photo}.png" alt=""><span>${name}</span></a>`).join('');
-  const nav = `<a href="${home}#ideas">Идеи для дома</a><a href="${home}#story">Устройство кровли</a><a href="${home}#benefits">Производство</a><a href="${home}#contacts">Контакты</a>`;
+  const categories = types.map(([id,name,photo]) => `<a href="${root}${id}.html" data-kind="${id}"><img src="${root}assets/${photo}.png" alt=""><span>${name}</span></a>`).join('');
+  const moreLinks = `<a href="${root}catalog.html">Весь каталог</a><a href="${root}accessories.html">Доборные элементы</a>`;
+  const serviceLinks = `<a href="${root}delivery.html">Доставка и оплата</a><a href="${root}documents.html">Гарантии и документы</a><a href="${root}projects.html">Реализованные объекты</a><a href="${root}privacy.html">Персональные данные</a>`;
+  const nav = `<a href="${home}#ideas">Идеи для дома</a><a href="${home}#story">Устройство кровли</a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты</a>`;
   const b2b = `<a href="${root}business.html" data-b2b-pill><span data-b2b-pill-label>Для бизнеса</span></a>`;
   const phone = `<a href="tel:+74932930330">${icon('phone')} +7 (4932) 930-330</a>`;
   const top = document.createElement('div');
   top.id = 'top';
   top.className = 'ms-top';
-  top.innerHTML = `<div class="ms-wrap"><a href="${home}#top">Частным клиентам</a>${b2b}<div></div><a href="mailto:info@mc37.ru">${icon('mail')}info@mc37.ru</a>${phone}</div>`;
+  top.innerHTML = `<div class="ms-wrap"><a href="${home}#top">Частным клиентам</a>${b2b}<div></div><a href="mailto:info@msg37.ru">${icon('mail')}info@msg37.ru</a>${phone}</div>`;
   if(location.pathname.endsWith('business.html')) top.classList.add('company');
   base.before(top);
   base.className = 'ms-head';
@@ -38,17 +40,18 @@
     <a class="ms-cta" href="${root}calculator.html">${icon('calc')}Рассчитать кровлю</a>
     <button data-show="mobile" aria-label="Меню">${icon('menu')}</button>
   </div>
-  <div id="offer" class="ms-panel" hidden><div class="ms-types">${categories}</div></div>
+  <div id="offer" class="ms-panel" hidden><div class="ms-types">${categories}</div><div class="ms-more">${moreLinks}</div></div>
   <div id="lookup" class="ms-panel" hidden><div class="ms-find"><input type="search" aria-label="Поиск по каталогу" placeholder="Поиск по каталогу"><button aria-label="Закрыть">${icon('close')}</button></div><div class="ms-results"></div></div>
-  <div id="mobile" class="ms-panel" hidden><a href="${home}#catalog">Продукция</a>${nav}<a href="${root}calculator.html">Калькулятор</a>${b2b}${phone}</div>`;
+  <div id="mobile" class="ms-panel" hidden>${moreLinks}${nav}${serviceLinks}<a href="${root}calculator.html">Калькулятор</a>${b2b}${phone}</div>`;
   const panels = [...base.querySelectorAll('.ms-panel')];
   const toggles = [...base.querySelectorAll('[data-show]')];
   const input = base.querySelector('input');
   const results = base.querySelector('.ms-results');
   function search(){
     const query = input.value.toLowerCase().trim();
-    results.innerHTML = types.filter(([id,name,photo,words]) => (name.toLowerCase()+' '+words).includes(query))
-      .map(([id,name]) => `<a href="${home}#${id}">${name}</a>`).join('') || '<p>Ничего не найдено. Попробуйте «профлист» или «водостоки».</p>';
+    const matches = [...types,['accessories','Доборные элементы','','ендова конёк конек планка крепление снегозадержатель угол отлив ral'],['projects','Реализованные объекты','','примеры'],['documents','Гарантии и документы','','сертификат паспорт'],['delivery','Доставка и оплата','','самовывоз'],['contacts','Контакты','','адрес карта'],['production','Производство','','завод'],['checkout','Заявка на расчёт','','заказ']];
+    results.innerHTML = matches.filter(([id,name,photo,words]) => (name.toLowerCase()+' '+words).includes(query))
+      .map(([id,name]) => `<a href="${root}${id}.html">${name}</a>`).join('') || '<p>Ничего не найдено. Попробуйте «профлист» или «водостоки».</p>';
   }
   input.oninput = search;
   input.onkeydown = e => { if (e.key === 'Enter') results.querySelector('a')?.click(); };
@@ -64,5 +67,26 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){base.querySelector('[aria-expanded=true]')?.focus();show();}});
   document.addEventListener('click',e=>{if(!base.contains(e.target) || e.target.closest('a, .ms-find button'))show();});
   show();
+  function count(){
+    try{
+      const items=JSON.parse(localStorage.getItem('mc37_cart_items')||'[]');
+      base.querySelector('.cart-count').textContent=items.reduce((n,it)=>n+Number(it.qty),0);
+    }catch{}
+  }
+  count();
+  window.addEventListener('pageshow',count);
+  window.addEventListener('storage',count);
+  document.addEventListener('DOMContentLoaded',()=>{
+    const footer=document.createElement('footer');
+    footer.className='ms-foot';
+    footer.id='contacts';
+    footer.innerHTML=`<div><a href="${home}#top"><img width="112" src="${root}static/images/msg-roof.svg?v=red" alt="МСГ Кровля"></a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты и карта</a></div>
+      <div><b>Продукция</b>${types.map(([id,name])=>`<a href="${root}${id}.html">${name}</a>`).join('')}<a href="${root}accessories.html">Доборные элементы</a></div>
+      <div><b>Покупателям</b>${serviceLinks}<a href="${root}business.html">Для бизнеса</a></div>
+      <div><b>Отдел продаж</b><a href="tel:+74932930330">+7 (4932) 930-330</a><a href="mailto:info@msg37.ru">info@msg37.ru</a><a href="${root}calculator.html">Калькулятор</a><a href="${root}cart.html">Корзина</a><a href="${root}checkout.html">Заявка на расчёт</a></div>
+      <small>© 2026 МСГ Кровля · Информация на сайте не является публичной офертой</small>`;
+    if(document.getElementById('contacts'))footer.removeAttribute('id');
+    document.body.append(footer);
+  });
   if(document.querySelector('#categories'))document.querySelector('#categories').innerHTML = categories;
 })();

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — МСГ Кровля</title>
+<meta name="description" content="Работаем с понедельника по пятницу с 8:00 до 17:00. На складах перерыв с 12:00 до 12:45. Суббота и воскресенье — выходные.">
+<link rel="stylesheet" href="site.css?v=pages1">
+<link rel="stylesheet" href="home.css?v=pages1">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body class="inner "><header></header><script src="site.js?v=pages1"></script>
+<main class="sheet">
+<div class="breadcrumb"><a href="index.html">Главная</a> / Контакты</div>
+<div class="intro-page "><div><h1>Контакты</h1><p>Работаем с понедельника по пятницу с 8:00 до 17:00. На складах перерыв с 12:00 до 12:45. Суббота и воскресенье — выходные.</p></div></div>
+<div class="shortcut"><a class="primary" href="tel:+74932930330">+7 (4932) 930-330</a><a class="next" href="mailto:info@msg37.ru">info@msg37.ru</a></div>
+<div class="locations"><div><section class="office"><small>Производство и отдел продаж</small><h2>Иваново, ул. Красных Зорь, 73</h2><a href="tel:+74932930330">+7 (4932) 930-330</a><div class="shortcut"><button class="outline" data-map="constructor%3A58cc16dc06ef37f4f75230260a9e1581687031fbaa5f94803604dee7c7607e8b">Показать карту</button><a href="https://yandex.ru/maps/?rtext=~%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D1%85%20%D0%97%D0%BE%D1%80%D1%8C%2C%2073" class="next">Маршрут →</a></div></section><section class="office"><small>Отдел кровельных материалов</small><h2>Иваново, ул. Станкостроителей, 22</h2><a href="tel:+74932938657">+7 (4932) 93-86-57</a><div class="shortcut"><button class="outline" data-map="constructor%3A0578c0bd5b6792d250d39542aaedc713b42e94b93c34d811b1ae85fd748ea9ca">Показать карту</button><a href="https://yandex.ru/maps/?rtext=~%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%2C%20%D1%83%D0%BB.%20%D0%A1%D1%82%D0%B0%D0%BD%D0%BA%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D0%B5%D0%BB%D0%B5%D0%B9%2C%2022" class="next">Маршрут →</a></div></section><section class="office"><small>Центр кровли</small><h2>Кохма, ул. Ивановская, 18/1</h2><a href="tel:+74932929092">+7 (4932) 92-90-92</a><div class="shortcut"><button class="outline" data-map="constructor%3Ac83a23eb4dd1376f4d55013e1acbb02c6717c69c7795c5acaf5091c0971dc04b">Показать карту</button><a href="https://yandex.ru/maps/?rtext=~%D0%9A%D0%BE%D1%85%D0%BC%D0%B0%2C%20%D1%83%D0%BB.%20%D0%98%D0%B2%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%2C%2018/1" class="next">Маршрут →</a></div></section></div><div class="geo"><div id="map"><img src="media/workshop.jpg" alt="Производственная линия в Иванове"><p>Выберите отделение, чтобы загрузить Яндекс Карты. Перед поездкой уточните у менеджера место выдачи заказа.</p></div></div></div>
+<script>
+document.querySelectorAll('[data-map]').forEach(btn=>{
+  btn.onclick=()=>{
+    const frame=document.createElement('iframe');
+    frame.title=btn.closest('section').querySelector('h2').textContent;
+    frame.src='https://yandex.ru/map-widget/v1/?um='+btn.dataset.map+'&source=constructor';
+    frame.referrerPolicy='no-referrer';
+    document.querySelectorAll('[data-map]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    const place=document.getElementById('map');
+    place.replaceChildren(frame);
+    if(matchMedia('(max-width:850px)').matches) place.scrollIntoView();
+  };
+});
+</script><section class="line"><h2>Реквизиты</h2><div><p>ООО «ТК „М-Сервис“»<br>ИНН 3702156205 · ОГРН 1163702068310<br>По вопросам кровельных материалов — добавочный 124.</p><a href="https://xn--37-dlc5agqn7j.xn--p1ai/kontakty" class="next">Контакты на сайте производителя →</a></div></section>
+</main>
+</body></html>

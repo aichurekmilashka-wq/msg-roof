@@ -84,14 +84,6 @@
   const shareCartBtn = document.getElementById('share-cart-btn');
   const businessOrderBtn = document.getElementById('business-order-btn');
 
-  // Checkout Market Modal Elements
-  const modalOverlay = document.getElementById('checkout-modal');
-  const modalCloseBtn = document.getElementById('modal-close-btn');
-  const btnCancelModal = document.getElementById('btn-cancel-modal');
-  const btnToMarket = document.getElementById('btn-to-market');
-  const modalCartSummary = document.getElementById('modal-cart-summary');
-
-  // Business order button: open B2B profile if no company saved yet, otherwise proceed to checkout modal
   const hydrateBusinessProfile = () => {
     try {
       const raw = localStorage.getItem('mc37_business_profile');
@@ -127,69 +119,10 @@
         window.location.href = businessUrl;
         return;
       }
-      const cart = getCart();
-      if (!cart.length) {
-        if (businessUrl) window.location.href = businessUrl;
-        return;
-      }
-      const totalCount = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
-      if (modalCartSummary) {
-        const word = totalCount === 1 ? 'товар' : (totalCount >= 2 && totalCount <= 4 ? 'товара' : 'товаров');
-        modalCartSummary.textContent = `${totalCount} ${word} · ${formatSummaryPrice(cart)}`;
-      }
-      if (modalOverlay) modalOverlay.classList.add('active');
+      if(getCart().some(item=>item.selected))location.href='checkout.html?business';
     });
   }
-
-  // Checkout button handler -> opens Market redirect modal
-  if (checkoutBtn && modalOverlay) {
-    checkoutBtn.addEventListener('click', () => {
-      const cart = getCart();
-      if (!cart.length) {
-        return;
-      }
-      let selected = cart.filter(i => i.selected);
-      if (!selected.length) {
-        cart.forEach(i => { i.selected = true; });
-        saveCart(cart);
-        renderCart();
-        selected = cart;
-      }
-      const totalCount = selected.reduce((sum, item) => sum + (item.qty || 0), 0);
-
-      if (modalCartSummary) {
-        const word = totalCount === 1 ? 'товар' : (totalCount >= 2 && totalCount <= 4 ? 'товара' : 'товаров');
-        modalCartSummary.textContent = `${totalCount} ${word} · ${formatSummaryPrice(selected)}`;
-      }
-      modalOverlay.classList.add('active');
-    });
-  }
-
-  if (modalCloseBtn && modalOverlay) {
-    modalCloseBtn.addEventListener('click', () => {
-      modalOverlay.classList.remove('active');
-    });
-  }
-
-  if (btnCancelModal && modalOverlay) {
-    btnCancelModal.addEventListener('click', () => {
-      modalOverlay.classList.remove('active');
-    });
-  }
-
-  if (modalOverlay) {
-    modalOverlay.addEventListener('click', (e) => {
-      if (e.target === modalOverlay) {
-        modalOverlay.classList.remove('active');
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modalOverlay && modalOverlay.classList.contains('active')) {
-      modalOverlay.classList.remove('active');
-    }
-  });
+  checkoutBtn.onclick=()=>{if(getCart().some(item=>item.selected))location.href='checkout.html';};
 
   const renderCart = () => {
     const cart = getCart();
@@ -207,6 +140,10 @@
 
     const totalQty = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
     const selectedItems = cart.filter(item => item.selected);
+    checkoutBtn.disabled=!selectedItems.length;
+    checkoutBtn.textContent=selectedItems.length?'Оформить заявку':'Выберите товары';
+    shareCartBtn.disabled=!selectedItems.length;
+    if(businessOrderBtn)businessOrderBtn.disabled=!selectedItems.length;
     const selectedQty = selectedItems.reduce((sum, item) => sum + (item.qty || 0), 0);
     const selectedPriceLabel = formatSummaryPrice(selectedItems);
 
@@ -260,7 +197,7 @@
             </div>
             <span class="item-availability">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="6"/></svg>
-              ${onRequest ? 'По расчёту калькулятора' : 'В наличии на складе'}
+              ${onRequest ? 'По расчёту калькулятора' : 'Наличие уточняется'}
             </span>
             <div class="item-row-actions">
               <button type="button" class="item-action-link btn-del-item" aria-label="Удалить товар">
@@ -359,12 +296,10 @@
   if (shareCartBtn) {
     let resetTimer = null;
 
-    shareCartBtn.addEventListener('click', () => {
-      const url = window.location.href;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(url).catch(() => {});
-      }
-
+    shareCartBtn.addEventListener('click', async () => {
+      const text=getCart().filter(it=>it.selected).map(it=>[it.name, ...(it.specs||[]), it.qty+' '+(it.unit||'шт.')].join(' · ')).join('\n');
+      try{await navigator.clipboard.writeText(text);}
+      catch{window.prompt('Скопируйте список товаров',text);return;}
       if (resetTimer) clearTimeout(resetTimer);
 
       shareCartBtn.classList.add('is-copied');
