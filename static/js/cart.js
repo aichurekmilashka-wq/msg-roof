@@ -227,7 +227,9 @@
         row.className = 'cart-item-row';
         row.dataset.id = item.id || String(index);
 
-        const imgPath = (item.image || 'assets/profile-sheet-hero.png')
+        const placeholder = 'static/images/no-photo.svg';
+        const mismatchedImage = /^(calc-acc-|calc-sofit)/.test(item.slug) && item.image?.endsWith('profile-sheet-hero.png');
+        const imgPath = (mismatchedImage ? placeholder : item.image || placeholder)
           .replace(/^(\.\.\/|\/static\/)assets\//, 'assets/');
         const onRequest = isPriceOnRequest(item);
         const unitLabel = item.unit || 'шт';
@@ -247,7 +249,8 @@
           </div>
 
           <a class="item-thumb-link" href="${item.url || '#'}" aria-label="${item.name}">
-            <img src="${imgPath}" alt="${item.name}" onerror="this.onerror=null;this.src='assets/profile-sheet-hero.png'">
+            <img src="${imgPath}" alt="${item.name}" onerror="this.onerror=null;this.src='static/images/no-photo.svg'">
+            ${item.slug === "standard-accessories" ? '<img src="assets/drainage-transparent-v2.png" alt="Водосточный жёлоб">' : ""}
           </a>
 
           <div class="item-info">

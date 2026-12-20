@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="186" viewBox="0 0 250 186"><title>Шатровая крыша</title>
+<polygon fill="#bcc5ce" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="48.0,92.5 130.0,122.5 130.0,152.5 48.0,122.5"/>
+<polygon fill="#e3e7ea" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="130.0,122.5 202.0,85.5 202.0,115.5 130.0,152.5"/>
+<polygon fill="#53677c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="120.0,55.5 48.0,92.5 125.0,44.0"/>
+<polygon fill="#8195a9" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="120.0,55.5 202.0,85.5 125.0,44.0 125.0,44.0"/>
+<polygon fill="#3c5066" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="48.0,92.5 130.0,122.5 125.0,44.0 125.0,44.0"/>
+<path d="M54.3 94.8L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M60.6 97.1L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M66.9 99.4L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M73.2 101.7L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M79.5 104.0L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M85.8 106.3L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M92.2 108.7L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M98.5 111.0L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M104.8 113.3L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M111.1 115.6L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M117.4 117.9L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M123.7 120.2L125.0 44.0" stroke="#fff" opacity=".23"/>
+<polygon fill="#62788e" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="130.0,122.5 202.0,85.5 125.0,44.0 125.0,44.0"/>
+<path d="M135.5 119.7L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M141.1 116.8L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M146.6 114.0L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M152.2 111.1L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M157.7 108.3L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M163.2 105.4L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M168.8 102.6L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M174.3 99.7L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M179.8 96.9L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M185.4 94.0L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M190.9 91.2L125.0 44.0" stroke="#fff" opacity=".23"/>
+<path d="M196.5 88.3L125.0 44.0" stroke="#fff" opacity=".23"/>
+</svg>

@@ -130,7 +130,7 @@
 
       const paintProduct = (color) => {
         if (!color) return;
-        productImage.style.setProperty('--product-filter', color.filter || 'none');
+        visual.style.setProperty('--product-filter', color.filter || 'none');
         productImage.dataset.color = color.name;
       };
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="250" height="186" viewBox="0 0 250 186"><title>Мансардная крыша</title>
+<polygon fill="#bcc5ce" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="19.3,82.0 158.7,133.0 158.7,163.0 19.3,112.0"/>
+<polygon fill="#e3e7ea" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="158.7,133.0 230.7,96.0 230.7,126.0 158.7,163.0"/>
+<polygon fill="#e3e7ea" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="158.7,133.0 230.7,96.0 219.2,63.9 194.7,61.5 170.2,89.1"/>
+<polygon fill="#8499ad" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="91.3,45.0 230.7,96.0 219.2,63.9 79.8,12.9"/>
+<polygon fill="#94a6b6" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="79.8,12.9 219.2,63.9 194.7,61.5 55.3,10.5"/>
+<path d="M90.5 16.8L66.0 14.4" stroke="#fff" opacity=".23"/>
+<path d="M101.2 20.8L76.7 18.3" stroke="#fff" opacity=".23"/>
+<path d="M111.9 24.7L87.5 22.3" stroke="#fff" opacity=".23"/>
+<path d="M122.7 28.6L98.2 26.2" stroke="#fff" opacity=".23"/>
+<path d="M133.4 32.5L108.9 30.1" stroke="#fff" opacity=".23"/>
+<path d="M144.1 36.5L119.6 34.0" stroke="#fff" opacity=".23"/>
+<path d="M154.8 40.4L130.4 38.0" stroke="#fff" opacity=".23"/>
+<path d="M165.6 44.3L141.1 41.9" stroke="#fff" opacity=".23"/>
+<path d="M176.3 48.2L151.8 45.8" stroke="#fff" opacity=".23"/>
+<path d="M187.0 52.2L162.5 49.7" stroke="#fff" opacity=".23"/>
+<path d="M197.7 56.1L173.3 53.7" stroke="#fff" opacity=".23"/>
+<path d="M208.5 60.0L184.0 57.6" stroke="#fff" opacity=".23"/>
+<polygon fill="#657e94" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="30.8,38.1 170.2,89.1 194.7,61.5 55.3,10.5"/>
+<path d="M41.5 42.0L66.0 14.4" stroke="#fff" opacity=".23"/>
+<path d="M52.3 45.9L76.7 18.3" stroke="#fff" opacity=".23"/>
+<path d="M63.0 49.8L87.5 22.3" stroke="#fff" opacity=".23"/>
+<path d="M73.7 53.8L98.2 26.2" stroke="#fff" opacity=".23"/>
+<path d="M84.4 57.7L108.9 30.1" stroke="#fff" opacity=".23"/>
+<path d="M95.2 61.6L119.6 34.0" stroke="#fff" opacity=".23"/>
+<path d="M105.9 65.5L130.4 38.0" stroke="#fff" opacity=".23"/>
+<path d="M116.6 69.5L141.1 41.9" stroke="#fff" opacity=".23"/>
+<path d="M127.3 73.4L151.8 45.8" stroke="#fff" opacity=".23"/>
+<path d="M138.1 77.3L162.5 49.7" stroke="#fff" opacity=".23"/>
+<path d="M148.8 81.2L173.3 53.7" stroke="#fff" opacity=".23"/>
+<path d="M159.5 85.2L184.0 57.6" stroke="#fff" opacity=".23"/>
+<polygon fill="#374d63" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" points="19.3,82.0 158.7,133.0 170.2,89.1 30.8,38.1"/>
+<path d="M30.0 85.9L41.5 42.0" stroke="#fff" opacity=".23"/>
+<path d="M40.7 89.8L52.3 45.9" stroke="#fff" opacity=".23"/>
+<path d="M51.5 93.8L63.0 49.8" stroke="#fff" opacity=".23"/>
+<path d="M62.2 97.7L73.7 53.8" stroke="#fff" opacity=".23"/>
+<path d="M72.9 101.6L84.4 57.7" stroke="#fff" opacity=".23"/>
+<path d="M83.6 105.5L95.2 61.6" stroke="#fff" opacity=".23"/>
+<path d="M94.4 109.5L105.9 65.5" stroke="#fff" opacity=".23"/>
+<path d="M105.1 113.4L116.6 69.5" stroke="#fff" opacity=".23"/>
+<path d="M115.8 117.3L127.3 73.4" stroke="#fff" opacity=".23"/>
+<path d="M126.5 121.2L138.1 77.3" stroke="#fff" opacity=".23"/>
+<path d="M137.3 125.2L148.8 81.2" stroke="#fff" opacity=".23"/>
+<path d="M148.0 129.1L159.5 85.2" stroke="#fff" opacity=".23"/>
+</svg>
