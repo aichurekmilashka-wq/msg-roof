@@ -1,7 +1,7 @@
 (() => {
   // Positions are proportions of the original images, before object-fit cropping.
   const scenes = [
-    {title:['Кровля для','частного дома'],photo:'home',alt:'Кирпичный дом с двускатной крышей из металлочерепицы',
+    {title:['Металлочерепица','для коттеджа'],photo:'home',alt:'Кирпичный дом с двускатной крышей из металлочерепицы',
       parts:[
         ['tile','Металлочерепица','metal-tile.html',54,38],
         ['ridge','Конёк кровли','accessories.html?q=конек',33,20],
@@ -9,25 +9,72 @@
         ['gutter','Водосточный жёлоб','drainage.html',77,56],
         ['pipe','Водосточная труба','drainage.html',28,72]
       ]},
-    {title:['Фасады для','предприятий'],photo:'hall',focus:.80,alt:'Фасад промышленного здания с ленточным остеклением',
+    {title:['Профнастил для','двускатной крыши'],photo:'barn',alt:'Загородный дом с двускатной крышей из профлиста',
+      parts:[
+        ['sheet','Кровельный профнастил','profnastil.html',45,37],
+        ['edge','Торцевая планка','accessories.html?q=ветровая',75,28],
+        ['gutter','Водосточный жёлоб','drainage.html',29,51],
+        ['pipe','Водосточная труба','drainage.html',64,68]
+      ]},
+    {title:['Профнастил','для фасада цеха'],photo:'hall',focus:.80,alt:'Фасад промышленного здания с ленточным остеклением',
       parts:[
         ['sheet','Профнастил','profnastil.html',53,36],
         ['panel','Сэндвич-панель','psp.html',68,80],
         ['corner','Наружный угол','accessories.html?q=угол внешний',77.2,17]
       ]},
-    {title:['Ограждения','для участка'],photo:'plot',alt:'Металлический штакетник и ворота с обшивкой из профлиста',
+    {title:['Сэндвич-панели','для склада'],photo:'warehouse',alt:'Склад с фасадом из сэндвич-панелей и светлой крышей',
+      parts:[
+        ['panel','Стеновая сэндвич-панель','psp.html',32,62],
+        ['silver','Профнастил для кровли','profnastil.html',59,35],
+        ['pipe','Водосточная труба','drainage.html',24.5,50]
+      ]},
+    {title:['Штакетник','для участка'],photo:'plot',alt:'Металлический штакетник и ворота с обшивкой из профлиста',
       parts:[
         ['fence','Металлический штакетник','fencing.html',24,53],
         ['sheet','Профнастил для ворот','profnastil.html',76,59],
         ['tile','Металлочерепица','metal-tile.html',44,17]
+      ]},
+    {title:['Сетчатый забор','у гаража'],photo:'garage',alt:'Кирпичный гараж и ограждение из сварных сетчатых секций',
+      parts:[
+        ['mesh','Секция 3D-забора','fencing.html',71,64],
+        ['sheet','Кровельный профнастил','profnastil.html',51,23],
+        ['edge','Торцевая планка','accessories.html?q=ветровая',30,20],
+        ['pipe','Водосточная труба','drainage.html',44,40]
       ]}
   ];
+  const details={
+    tile:'Сталь 0,45–0,55 мм',ridge:'Для стыка двух скатов',edge:'Для защиты края кровли',
+    pipe:'Отвод воды от жёлоба',gutter:'Сбор воды со ската',corner:'Для стыка стен',
+    sheet:'Полимерное покрытие',silver:'Трапециевидный профиль',
+    panel:'Облицовка из стали',fence:'Сталь 0,45 или 0,50 мм',mesh:'Пруток Ø 3,5 или 4 мм'
+  };
   const hero=document.querySelector('.showroom');
   const get=selector=>hero.querySelector(selector);
   const tabs=[...hero.querySelectorAll('.scene-choices button')];
   const photo=get('.scene-photo img'),dots=get('.scene-dots'),holder=get('.scene-view');
   const preview=get('.scene-render img'),canvas=get('canvas'),dialog=get('dialog');
   const pad=n=>String(n).padStart(2,'0');
+  const previews=[];
+  tabs.forEach((tab,group)=>{
+    const pair=document.createElement('div');
+    pair.setAttribute('role','group');
+    pair.setAttribute('aria-label',tab.textContent);
+    get('.scene-pairs').append(pair);
+    scenes.slice(group*2,group*2+2).forEach(({photo,title},offset)=>{
+      const index=group*2+offset;
+      const btn=document.createElement('button');
+      btn.type='button';
+      btn.title=title.join(' ');
+      btn.setAttribute('aria-label',(index+1)+' из '+scenes.length+'. '+btn.title);
+      btn.onclick=()=>scene(index);
+      const thumb=new Image();
+      thumb.alt='';
+      thumb.src='media/preview/'+photo+'.webp';
+      btn.append(thumb);
+      pair.append(btn);
+      previews.push(btn);
+    });
+  });
   let current=0,part=0,viewer;
   function select(index){
     const list=scenes[current].parts;
@@ -38,9 +85,7 @@
     get('.scene-info a').href=url;
     canvas.setAttribute('aria-label',name+'. Вращайте мышью, пальцем или стрелками клавиатуры.');
     get('.scene-info a').setAttribute('aria-label','Подробнее — '+name);
-    get('.scene-steps strong').textContent=pad(part+1);
-    get('.scene-total').textContent=pad(list.length);
-    get('.scene-track div').style.width=100*(part+1)/list.length+'%';
+    get('.scene-info p').textContent=details[key];
     preview.alt=name;
     preview.src='media/models/'+key+'.webp';
     if(viewer)viewer.show(key);
@@ -60,7 +105,11 @@
   function scene(index){
     current=(index+scenes.length)%scenes.length;
     const data=scenes[current];
-    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===current)));
+    tabs.forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===Math.floor(current/2))));
+    previews.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===current)));
+    get('.scene-index strong').textContent=pad(current+1);
+    get('.scene-total').textContent=pad(scenes.length);
+    get('.scene-track div').style.width=100*(current+1)/scenes.length+'%';
     get('h1').replaceChildren(data.title[0]+' ',document.createElement('br'),data.title[1]);
     dots.style.visibility='hidden';
     photo.alt=data.alt;
@@ -79,8 +128,22 @@
   }
   photo.onload=align;
   new ResizeObserver(align).observe(photo);
-  tabs.forEach((tab,i)=>tab.onclick=()=>scene(i));
-  hero.querySelectorAll('.scene-steps button').forEach((button,i)=>button.onclick=()=>select(part+(i?1:-1)));
+  tabs.forEach((tab,i)=>tab.onclick=()=>scene(i*2));
+  hero.querySelectorAll('.scene-steps>button').forEach((button,i)=>button.onclick=()=>scene(current+(i?1:-1)));
+  function browse(e,change){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+      e.preventDefault();
+      change(e.key==='ArrowRight'?1:-1);
+    }
+  }
+  dots.onkeydown=e=>browse(e,delta=>{
+    select(part+delta);
+    dots.children[part].focus({preventScroll:true});
+  });
+  get('.scene-pairs').onkeydown=e=>browse(e,delta=>{
+    scene(current+delta);
+    previews[current].focus({preventScroll:true});
+  });
   let start;
   dots.addEventListener('touchstart',e=>{start=e.touches[0];},{passive:true});
   dots.addEventListener('touchend',e=>{
@@ -111,7 +174,7 @@
     canvas.hidden=reset.hidden=get('.scene-zoom').hidden=true;
     preview.hidden=false;
   }
-  import('./models.js?v=1').then(({createViewer})=>{
+  import('./models.js?v=6').then(({createViewer})=>{
     viewer=createViewer(canvas);
     viewer.show(scenes[current].parts[part][0]);
     preview.hidden=true;

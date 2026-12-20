@@ -9,8 +9,8 @@
 <link rel="preload" href="media/condensed.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css?v=pages1">
 <link rel="stylesheet" href="home.css?v=scene1">
-<link rel="stylesheet" href="showroom.css?v=1">
-<script defer src="showroom.js?v=1"></script>
+<link rel="stylesheet" href="showroom.css?v=6">
+<script defer src="showroom.js?v=6"></script>
 </head>
 <body class="front">
 <header></header>
@@ -22,10 +22,11 @@
       <button aria-pressed="false">Промышленные здания</button>
       <button aria-pressed="false">Участок</button>
     </div>
-    <h1>Кровля для <br>частного дома</h1>
+    <h1 aria-live="polite">Металлочерепица <br>для коттеджа</h1>
   </div>
   <div class="scene-photo">
     <img src="media/home.webp" fetchpriority="high" alt="Кирпичный дом с двускатной крышей из металлочерепицы">
+    <div class="scene-index"><strong>01</strong> / <span class="scene-total">06</span></div>
     <div class="scene-dots" role="group" aria-label="Выберите изделие на фото"></div>
   </div>
   <div class="scene-body">
@@ -44,13 +45,14 @@
       </div>
       <div class="scene-info" aria-live="polite" aria-atomic="true">
         <h2>Металлочерепица</h2>
+        <p>Сталь 0,45–0,55 мм</p>
         <a href="metal-tile.html">Подробнее <svg width="24" height="22" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
     <div class="scene-steps">
-      <button aria-label="Предыдущее изделие"><svg viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg></button>
-      <div><strong>01</strong><span> / </span><span class="scene-total">05</span></div>
-      <button aria-label="Следующее изделие"><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+      <button aria-label="Предыдущий объект"><svg viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg></button>
+      <div class="scene-pairs" role="group" aria-label="Шесть объектов"></div>
+      <button aria-label="Следующий объект"><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
     </div>
     <div class="scene-track"><div></div></div>
   </div>
