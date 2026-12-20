@@ -178,3 +178,19 @@ many('.roof-navigation button').forEach((button,i)=>button.onclick=()=>{
   selectPart((from+(i?1:-1)+length)%length);
 });
 setRoofView(0);
+const partsLink=document.createElement('a');
+partsLink.className='roof-shop';
+one('.roof-list').after(partsLink);
+function linkPart(){
+  const name=one('#roof-note h3').textContent;
+  const dest={
+    'Металлочерепица':'metal-tile.html','Кровельное покрытие':'metal-tile.html',
+    'Конёк':'accessories.html?q=конек','Торцевая планка':'accessories.html?q=ветровая',
+    'Карнизный свес':'accessories.html?q=карнизная','Водосток':'drainage.html',
+    'Жёлоб':'drainage.html','Водосточная труба':'drainage.html'
+  }[name];
+  partsLink.href=dest||'catalog.html';
+  partsLink.textContent=dest?'Посмотреть в каталоге →':'Весь каталог →';
+}
+linkPart();
+one('#story').addEventListener('click',linkPart);

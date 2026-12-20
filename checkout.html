@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявка на расчёт — МСГ Кровля</title>
+<meta name="description" content="Проверьте состав заказа и подготовьте письмо в отдел кровли. Количество, стоимость и срок поставки подтвердит менеджер.">
+<link rel="stylesheet" href="site.css?v=pages1">
+<link rel="stylesheet" href="home.css?v=pages1">
+<link rel="stylesheet" href="pages.css?v=1">
+</head>
+<body class="inner "><header></header><script src="site.js?v=pages1"></script>
+<main class="sheet">
+<div class="breadcrumb"><a href="index.html">Главная</a> / Заявка на расчёт</div>
+<div class="intro-page "><div><h1>Заявка на расчёт</h1><p>Проверьте состав заказа и подготовьте письмо в отдел кровли. Количество, стоимость и срок поставки подтвердит менеджер.</p></div></div>
+<div class="order-grid">
+<form id="request">
+<h2>Контакты для ответа</h2>
+<label>Имя<input name="customer" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+<label>Телефон или электронная почта<input name="reply" autocomplete="email" placeholder="+7 или адрес почты" maxlength="150" required></label>
+<label>Получение<select name="method"><option>Уточню при расчёте</option><option>Доставка</option><option>Самовывоз</option></select></label>
+<label id="place" hidden>Населённый пункт<input name="town" maxlength="150"></label>
+<label id="company" hidden><input type="checkbox" name="business"><span></span></label>
+<label>Размеры и пожелания<textarea name="notes" rows="4" maxlength="3000" placeholder="Например, два ската 6 × 4 м, нужен водосток"></textarea></label>
+<label>Чертёж или спецификация<input type="file" name="plan" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.docx"></label>
+<p class="hint">PDF, JPG, PNG, XLSX или DOCX до 10 МБ. Файл останется на устройстве и будет включён в скачанный черновик письма.</p>
+<label class="consent"><input type="checkbox" required><span>Согласен на обработку указанных данных ООО «ТК „М-Сервис“» для ответа на заявку. <a href="privacy.html" target="_blank">Условия обработки</a></span></label>
+<button class="primary">Проверить письмо →</button><p role="alert" id="err"></p>
+</form>
+<aside class="basket"><h2>Состав заявки</h2><div id="lines"></div><a class="next" href="cart.html">Изменить корзину →</a></aside></div>
+<section id="review" tabindex="-1" hidden>
+<h2>Письмо подготовлено</h2><p>Заявка ещё не отправлена. Проверьте текст и отправьте письмо на <b>info@msg37.ru</b> из своей почты.</p>
+<pre></pre><p id="file-name"></p>
+<div class="shortcut"><a class="primary" id="open-mail">Открыть почту</a><button type="button" class="outline" id="download">Скачать письмо (.eml)</button><button type="button" class="outline" id="copy">Скопировать текст</button></div>
+<p class="hint">Откройте скачанный черновик в почтовой программе и нажмите «Отправить». Для веб-почты скопируйте текст и приложите исходный файл вручную.</p>
+<button type="button" class="next" id="edit">← Изменить заявку</button></section>
+</main><script src="checkout.js"></script>
+</body></html>
