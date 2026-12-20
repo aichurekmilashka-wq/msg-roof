@@ -1,31 +1,5 @@
 const one = selector => document.querySelector(selector);
 const many = selector => Array.from(document.querySelectorAll(selector));
-const slides = [
-  ['Производитель кровельных материалов','Кровля и фасады<br>из стали','Смотреть продукцию','#catalog'],
-  ['Промышленные здания','Профнастил<br>для фасадов','Выбрать профнастил','#profnastil'],
-  ['Производство МСГ','Профилирование<br>стали','О производстве','#benefits']
-];
-let position = 0;
-function move(direction) {
-  position = (position + direction + slides.length) % slides.length;
-  const [label,title,action,target] = slides[position];
-  many('.frames img').forEach((el,i) => el.hidden = position !== i);
-  one('.kicker').textContent = label;
-  one('h1').innerHTML = title;
-  one('.copy-slide span').textContent = action;
-  one('.copy-slide a').href = target;
-  one('.scale strong').textContent = '0'+(position+1);
-  one('.scale i').style.transform = 'translateX('+position*100+'%)';
-}
-many('.controls button').forEach((btn,i) => btn.onclick=()=>move(i ? 1 : -1));
-let start;
-one('.showcase').addEventListener('touchstart', e=>start=e.touches[0],{passive:true});
-one('.showcase').addEventListener('touchend', e=>{
-  if(!start)return;
-  const dx = start.clientX - e.changedTouches[0].clientX;
-  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(start.clientY-e.changedTouches[0].clientY))move(Math.sign(dx));
-  start=null;
-});
 
 function choices(selector, names, select, colors) {
   const group = one(selector);
