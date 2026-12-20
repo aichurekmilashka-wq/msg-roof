@@ -964,3 +964,4 @@ body.cart-body {
     overflow-y: auto;
   }
 }
+.item-thumb-link:has(img + img){grid-template-rows:repeat(2,minmax(0,1fr))}.item-thumb-link img{min-height:0}

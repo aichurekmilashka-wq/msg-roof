@@ -1426,6 +1426,7 @@ document.addEventListener("DOMContentLoaded", () => {
         document.addEventListener("touchmove", drag, { passive: false });
 
         function dragStart(e) {
+            if (getComputedStyle(floatWin).position === "static") return;
             const clientX = e.type === "touchstart" ? e.touches[0].clientX : e.clientX;
             const clientY = e.type === "touchstart" ? e.touches[0].clientY : e.clientY;
             initialX = clientX - xOffset;
@@ -2143,7 +2144,7 @@ function addCalculationToCart() {
     (calc.selected_accessories || []).forEach(acc => {
         const isLinear = acc.unit === 'пог. м';
         const accObj = accessoriesData.find(a => a.id === acc.id);
-        const accImage = accObj && accObj.photo ? accObj.photo : 'assets/profile-sheet-hero.png';
+        const accImage = accObj?.photo || 'static/images/no-photo.svg';
         const title = acc.name && acc.product_type_display && !acc.name.toLowerCase().startsWith(acc.product_type_display.toLowerCase())
             ? `${acc.product_type_display} — ${acc.name}`
             : (acc.name || acc.product_type_display || 'Доборный элемент');
@@ -2207,7 +2208,7 @@ function addCalculationToCart() {
                 `Площадь ${Number(calc.sofit_area).toFixed(2)} м²`,
                 `Свес ${overhang} м`,
             ],
-            image: 'assets/profile-sheet-hero.png',
+            image: 'static/images/no-photo.svg',
             price: 0,
             priceOnRequest: true,
             unit: 'м²',

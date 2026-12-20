@@ -240,7 +240,7 @@
 .card-radio img {
   width: 100%;
   height: 85px;
-  object-fit: cover;
+  object-fit: contain;
   border-radius: 6px;
   filter: drop-shadow(0 2px 5px rgba(0,0,0,0.08));
   transition: transform 0.2s ease;
@@ -1257,4 +1257,12 @@
     width: 100%;
     margin-bottom: 20px;
   }
+}
+
+/* Keep all five roof choices visible when there is no room beside the form. */
+@media(max-width:1840px){
+  #floating-svg-window{position:static;width:100%;margin-bottom:20px;transform:none!important;box-shadow:none}
+  #floating-svg-header{cursor:default}
+  #floating-svg-header .fp-hint{display:none}
+  #floating-svg-window .preview-container{height:210px}
 }

@@ -34,11 +34,11 @@ h1{font-size:clamp(72px,6.45vw,124px);line-height:.98;letter-spacing:-.027em;mar
 .catalog-title a svg,.catalog-title a:hover,.catalog-title button:hover{color:var(--accent)}
 #categories{margin-top:36px}
 #selection{margin-top:45px;padding-top:30px;border-top:1px solid #ddd}
-.grade,.variant-options,.keys,.cart-stepper{display:flex;flex-wrap:wrap;gap:9px}
+.grade,.variant-options,.cart-stepper{display:flex;flex-wrap:wrap;gap:9px}
 .grade{margin:24px 0}
-.grade button,.keys button,.variant-option,.qty-btn{font-size:15px;padding:10px 16px;background:#f2f3f5;border:1px solid transparent;border-radius:2px}
-.grade button[aria-pressed=true],.keys button[aria-pressed=true],.variant-option.active,.qty-btn:hover{color:white;background:#202124}
-.grade button:hover,.keys button:hover,.variant-option:hover{border-color:#222}
+.grade button,.variant-option,.qty-btn{font-size:15px;padding:10px 16px;background:#f2f3f5;border:1px solid transparent;border-radius:2px}
+.grade button[aria-pressed=true],.variant-option.active,.qty-btn:hover{color:white;background:#202124}
+.grade button:hover,.variant-option:hover{border-color:#222}
 .tier-name,.specs,.selection-note,.cart-stepper,.cart-control.is-active .cart-btn-main{display:none}
 .cart-control.is-active .cart-stepper{display:flex;align-items:center;gap:18px}
 .product{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:5%;border-top:1px solid #ddd;padding:38px 0}
@@ -57,24 +57,18 @@ h1{font-size:clamp(72px,6.45vw,124px);line-height:.98;letter-spacing:-.027em;mar
 .cart-btn-main{color:white;background:var(--accent);border-color:var(--accent)}
 .card-actions .details:hover,.cart-btn-main:hover{background:var(--ink);color:white;border-color:var(--ink)}
 .feature{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;background:#f4f5f6}
-.reverse{direction:rtl;background:white}
-.reverse>*{direction:ltr}
 .info{padding:clamp(50px,5.5vw,120px) var(--edge);align-self:center}
 .info h2:after{content:'';display:block;width:54px;height:4px;margin-top:22px;background:var(--accent)}
 .info p{font-size:18px;line-height:1.55;margin:22px 0}
 .info .notice{font-size:14px}
-.info .keys button{font-size:14px;padding:10px 12px}
-#note{min-height:85px}
 #hue{display:block;margin-top:15px}
-.feature>img,.example img,.diagram img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
+.feature>img,.example img{width:100%;height:100%;object-fit:cover;display:block;min-width:0}
 .feature>img{object-position:70%}
-.diagram img{object-fit:contain;max-height:580px}
-.diagram{align-self:center}
 .example{position:relative;overflow:hidden;container-type:size}
 .example img,.tint{position:absolute;width:max(100cqw,254.58cqh);height:auto;aspect-ratio:2001/786;top:50%;right:0;transform:translateY(-50%)}
 .tint{clip-path:polygon(8% 82.4%,26% 56.9%,88% 7.6%,60.3% 78.4%);opacity:.83;mix-blend-mode:color}
 footer{padding:58px var(--edge) 24px;display:grid;gap:36px;grid-template-columns:repeat(4,1fr);background:#18191c;color:#fff}
-footer img{width:106px;filter:brightness(0) invert(1)}
+footer img{background:white;padding:10px;width:126px;border-radius:4px}
 footer a{display:block;margin-top:10px;font-size:15px;color:#d9dbdf}
 footer a:hover{color:white;text-decoration:underline}
 footer b{font:22px Roof}
@@ -97,14 +91,80 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
  .catalog-title a,.catalog-title button{font-size:13px;gap:7px}.catalog-title svg{width:18px}
  #categories{margin-top:22px}
  .feature,.product{grid-template-columns:1fr;gap:0}
- .example,.feature>img,.diagram{height:65vw}.info{padding:30px var(--edge) 42px}.info h2{font-size:34px}
+ .example,.feature>img{height:65vw}.info{padding:30px var(--edge) 42px}.info h2{font-size:34px}
  .info p{margin:18px 0}.product{padding:24px 0}.product-visual img{height:48vw}.grade{gap:6px}.grade button{font-size:13px;padding:10px}.product-meta h3{font-size:25px}
  .card-actions .details,.cart-btn-main{padding:11px 15px;font-size:14px}
  footer{gap:25px 10px;padding-top:32px}footer a{font-size:13px}footer img{width:88px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.diagram{display:flex;flex-direction:column;align-items:center;padding:20px 0}
-.diagram img{height:clamp(280px,31vw,530px)}
-.view-mode{padding:10px 18px;font-size:15px;font-weight:bold;border:1px solid #252629;border-radius:2px}
-.view-mode:hover{color:var(--accent);border-color:currentColor}
-@media(max-width:700px){.diagram{height:auto;padding-bottom:0}.diagram img{height:64vw}}
+
+/* Interactive cutaway: pins scale from the image plane, not the viewport. */
+#story{padding:clamp(34px,4vw,70px) var(--edge)}
+.roof-heading,.roof-modes,.roof-navigation,.roof-list{display:flex;align-items:center}
+.roof-heading{justify-content:space-between;margin-bottom:30px;gap:18px;flex-wrap:wrap}
+.roof-modes{background:#f1f2f4;padding:4px;gap:3px}
+.roof-modes button{font-weight:bold;font-size:15px;min-height:44px;padding:0 20px}
+.roof-modes button[aria-pressed=true]{background:#1b1d21;color:white}
+.roof-layout{display:grid;grid-template-columns:59% 41%;background:#f5f6f7;align-items:center}
+.roof-map{overflow:hidden;background:white;position:relative;aspect-ratio:4/3;width:100%}
+.roof-plane{position:absolute;height:100%;left:50%;transform:translateX(-50%)}
+.roof-plane img{display:block;width:100%;height:100%}
+.roof-pins button{
+  position:absolute;transform:translate(-50%,-50%);width:clamp(44px,4vw,62px);
+  height:clamp(44px,3.3vw,54px);display:grid;place-items:center;
+  --glass:rgba(35,42,49,.56);color:#fff;
+}
+.roof-pins button:before,.roof-pins button:after{content:'';position:absolute;inset:0;margin:auto;transition:background-color .2s,transform .2s}
+.roof-pins button:before{
+  width:82%;height:76%;border-radius:11px;background:var(--glass);
+  border:1px solid #ffffffac;box-shadow:0 3px 12px #11192233,inset 0 1px 2px #ffffff38;
+  -webkit-backdrop-filter:blur(8px) saturate(.72);backdrop-filter:blur(8px) saturate(.72)
+}
+.roof-pins button:after{
+  width:17px;height:17px;background:linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+  linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat
+}
+.roof-pins button[aria-pressed=true]{--glass:rgba(255,255,255,.86);color:#d71920}
+.roof-pins button[aria-pressed=true]:after{background-size:100% 3px,0 0}
+.roof-pins button[aria-pressed=true]:before{transform:scale(1.09)}
+.roof-pins button:focus-visible{border-radius:10px;outline:3px solid white;box-shadow:0 0 0 6px #151515}
+@media(hover:hover){
+  .roof-pins button:hover:before{transform:scale(1.1)}
+  .roof-pins button[aria-pressed=false]:hover{--glass:rgba(19,24,28,.76)}
+}
+.roof-panel{padding:clamp(20px,2.7vw,55px);min-width:0}
+.roof-navigation{gap:7px}
+.roof-navigation button{border:1px solid #c8cbd0;font:22px Arial;width:44px;height:44px}
+.roof-navigation button:hover,.roof-list button:hover,.roof-list button[aria-pressed=true]{border-color:#202327;background:#202327;color:white}
+.roof-count{margin-right:auto;letter-spacing:.08em;font:bold 14px Arial}
+#roof-note{margin-top:20px;min-height:168px}
+#roof-note h3{font-size:clamp(29px,2.6vw,48px)}
+#roof-note p{font-size:clamp(16px,1.15vw,19px);color:#464e57;margin-top:14px}
+.roof-list{flex-wrap:wrap;gap:7px;margin:18px 0 28px}
+.roof-list button{border:1px solid #ced2d5;padding:8px 11px;background:white;font-size:14px}
+@media(min-width:1001px) and (max-width:1230px){
+  .roof-layout{grid-template-columns:56% 44%}
+  .roof-panel{padding:20px}
+  .roof-list{margin:12px 0 20px}
+  .roof-list button{padding:6px 8px}
+}
+@media(max-width:1000px){
+  .roof-layout{display:block;max-width:720px;margin:auto}
+  .roof-heading{max-width:720px;margin:0 auto 20px}
+  #roof-note{min-height:125px;margin-top:12px}
+  .roof-modes button{padding:0 14px}
+}
+@media(max-width:700px){
+  .roof-heading{gap:15px}
+  .roof-modes{width:100%}
+  .roof-modes button{font-size:14px;padding:0 4px;flex:1}
+  .roof-pins button{width:44px}
+  .roof-pins button:after{width:14px;height:14px}
+  .roof-panel{padding:16px}
+  #roof-note{min-height:158px}
+  #roof-note h3{font-size:clamp(23px,6.6vw,30px)}
+  .roof-list button{padding:8px;font-size:13px}
+  .roof-list{margin:14px 0 20px}
+}
+.kit-pair img{display:block;height:clamp(130px,16vw,280px)}
+.catalog-notice{margin:14px 0;color:#505862;font-size:15px}
