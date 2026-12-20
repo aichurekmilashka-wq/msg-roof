@@ -74,7 +74,7 @@ h1{font-size:clamp(72px,6.45vw,124px);line-height:.98;letter-spacing:-.027em;mar
 .example img,.tint{position:absolute;width:max(100cqw,254.58cqh);height:auto;aspect-ratio:2001/786;top:50%;right:0;transform:translateY(-50%)}
 .tint{clip-path:polygon(8% 82.4%,26% 56.9%,88% 7.6%,60.3% 78.4%);opacity:.83;mix-blend-mode:color}
 footer{padding:58px var(--edge) 24px;display:grid;gap:36px;grid-template-columns:repeat(4,1fr);background:#18191c;color:#fff}
-footer img{width:132px;filter:brightness(0) invert(1)}
+footer img{width:106px;filter:brightness(0) invert(1)}
 footer a{display:block;margin-top:10px;font-size:15px;color:#d9dbdf}
 footer a:hover{color:white;text-decoration:underline}
 footer b{font:22px Roof}
@@ -100,7 +100,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
  .example,.feature>img,.diagram{height:65vw}.info{padding:30px var(--edge) 42px}.info h2{font-size:34px}
  .info p{margin:18px 0}.product{padding:24px 0}.product-visual img{height:48vw}.grade{gap:6px}.grade button{font-size:13px;padding:10px}.product-meta h3{font-size:25px}
  .card-actions .details,.cart-btn-main{padding:11px 15px;font-size:14px}
- footer{gap:25px 10px;padding-top:32px}footer a{font-size:13px}footer img{width:110px}
+ footer{gap:25px 10px;padding-top:32px}footer a{font-size:13px}footer img{width:88px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .diagram{display:flex;flex-direction:column;align-items:center;padding:20px 0}

@@ -31,7 +31,7 @@
   base.before(top);
   base.className = 'ms-head';
   base.innerHTML = `<div class="ms-wrap">
-    <a class="ms-logo" href="${home}#top"><img src="${root}static/images/krovlya-color.png" alt="MSG Кровля 2.0"></a>
+    <a class="ms-logo" href="${home}#top"><img src="${root}static/images/msg-roof.svg" alt="МСГ Кровля"></a>
     <nav><button data-show="offer">Продукция ${icon('down')}</button>${nav}</nav>
     <button data-show="lookup" aria-label="Поиск">${icon('search')}</button>
     <a class="bag" href="${root}cart.html" aria-label="Корзина">${icon('cart')}<span class="cart-count">0</span></a>
