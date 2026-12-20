@@ -22,7 +22,7 @@
   const categories = types.map(([id,name,photo]) => `<a href="${root}${id}.html" data-kind="${id}"><img src="${root}assets/${photo}.png" alt=""><span>${name}</span></a>`).join('');
   const moreLinks = `<a href="${root}catalog.html">Весь каталог</a><a href="${root}accessories.html">Доборные элементы</a>`;
   const serviceLinks = `<a href="${root}delivery.html">Доставка и оплата</a><a href="${root}documents.html">Гарантии и документы</a><a href="${root}projects.html">Реализованные объекты</a><a href="${root}privacy.html">Персональные данные</a>`;
-  const nav = `<a href="${home}#ideas">Идеи для дома</a><a href="${home}#story">Устройство кровли</a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты</a>`;
+  const nav = `<a href="${home}#ideas">Идеи для дома</a><a href="${root}production.html">Производство</a><a href="${root}contacts.html">Контакты</a>`;
   const b2b = `<a href="${root}business.html" data-b2b-pill><span data-b2b-pill-label>Для бизнеса</span></a>`;
   const phone = `<a href="tel:+74932930330">${icon('phone')} +7 (4932) 930-330</a>`;
   const top = document.createElement('div');
