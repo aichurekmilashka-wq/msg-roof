@@ -55,7 +55,8 @@ function model(key){
   const group=new T.Group(),paint=metal();
   let yaw=.56,elevation=.63;
   if(key==='tile')tile(group,paint);
-  if(key==='sheet'){
+  if(key==='sheet' || key==='silver'){
+    if(key==='silver')paint.color.setHex(0xbfc6d1);
     const points=[];
     for(let i=-3;i<3;i++)points.push([i,0],[i+.47,0],[i+.58,.22],[i+.86,.22],[i+.98,0]);
     points.push([3.24,0]);
@@ -70,6 +71,22 @@ function model(key){
     }
     box(group,core,.2,.26,4.2,3.1,0,0);
     elevation=.50;
+  }
+  if(key==='mesh'){
+    const wire=metal(0x30383f);
+    const rows=[[-2,0],[-1.40,0],[-1.24,.15],[-1.08,0],[-.54,0],[0,0],[.54,0],[1.08,0],[1.24,.15],[1.40,0],[2,0]];
+    const path=new T.CurvePath();
+    for(let i=1;i<rows.length;i++){
+      path.add(new T.LineCurve3(new T.Vector3(0,...rows[i-1]),new T.Vector3(0,...rows[i])));
+    }
+    const rod=new T.TubeGeometry(path,100,.019,6,false);
+    for(let i=0;i<31;i++){
+      add(group,rod,wire,-3+i*.2,0,0);
+    }
+    const cross=new T.CylinderGeometry(.019,.019,6,8);
+    for(const [y,z] of rows)add(group,cross,wire,0,y,z+.03).rotation.z=Math.PI/2;
+    for(const x of [-3.06,3.06])box(group,wire,.14,4.3,.14,x,-.05,-.05);
+    elevation=.21;yaw=-.48;
   }
   if(key==='fence'){
     const rail=metal(0x242931);
