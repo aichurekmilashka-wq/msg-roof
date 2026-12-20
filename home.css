@@ -6,28 +6,10 @@ button{color:inherit;font:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid #378ada;outline-offset:3px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{font:700 clamp(38px,3.55vw,64px)/1.07 Roof,Arial,sans-serif;letter-spacing:-.025em}
-.showcase{position:relative;isolation:isolate;height:clamp(470px,38vw,735px);background:#212228;color:white;padding:0 var(--edge);display:flex;align-items:center}
-.frames,.frames:after,.frames img{position:absolute;inset:0;width:100%;height:100%}
-.frames{z-index:-1;overflow:hidden}
-.frames img{object-fit:cover;object-position:70% 40%;animation:reveal .55s ease-out}
-.frames:after{content:'';background:linear-gradient(90deg,rgba(8,13,20,.78),rgba(8,13,20,.47) 32%,transparent 71%),linear-gradient(0deg,#080b116b,transparent 25%)}
-@keyframes reveal{from{opacity:.55;transform:scale(1.02)}}
-.copy-slide{padding-bottom:38px}
-.kicker{display:flex;gap:14px;align-items:center;text-transform:uppercase;font:bold clamp(11px,.88vw,16px)/1.4 Arial;letter-spacing:.13em}
-.kicker:before{content:'';height:4px;width:42px;background:#ff164f}
-h1{font-size:clamp(72px,6.45vw,124px);line-height:.98;letter-spacing:-.027em;margin:23px 0 34px}
 .front .action{padding:0 25px;min-height:54px;gap:30px;font-size:16px}
 .action svg,.catalog-title a svg{transition:transform .2s}
 .action:hover svg,.catalog-title a:hover svg{transform:translateX(4px)}
-.controls,.scale,.catalog-title,.catalog-title a,.card-actions,.variant-label,.palette{display:flex;align-items:center}
-.controls{position:absolute;bottom:6%;left:var(--edge);right:var(--edge);gap:10px}
-.controls button{width:46px;height:46px;border:1px solid #fffb;display:grid;place-items:center;background:#17191c25;border-radius:2px}
-.controls button:hover{background:var(--accent);border-color:var(--accent)}
-.controls button:first-of-type svg{transform:rotate(180deg)}
-.scale{margin-right:auto;gap:15px;color:#fffd;font:16px Roof}
-.scale strong{font:24px Roof;color:white}
-.scale div{width:132px;height:3px;background:#fff6}
-.scale i{display:block;width:33.333%;height:100%;background:#ff174f;transition:transform .3s}
+.catalog-title,.catalog-title a,.card-actions,.variant-label,.palette{display:flex;align-items:center}
 #catalog{padding:clamp(32px,3.3vw,60px) var(--edge) 60px}
 .catalog-title{justify-content:space-between;gap:12px}
 .catalog-title a,.catalog-title button{font-weight:bold;font-size:15px;gap:14px}
@@ -74,18 +56,11 @@ footer a:hover{color:white;text-decoration:underline}
 footer b{font:22px Roof}
 footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;color:#bdc1c6}
 @media(max-width:990px){
- .showcase{height:470px}h1{font-size:66px}
  .info{padding:42px 4vw}.info p{font-size:16px}.info .action{font-size:14px;gap:12px;padding:0 14px}
  footer{grid-template-columns:1fr 1fr}
 }
 @media(max-width:700px){
- .showcase{height:clamp(435px,116vw,540px)}
- .frames img{object-position:77% center}
- .frames:after{background:linear-gradient(90deg,#090e17a1,transparent 95%),linear-gradient(0deg,#080d1699,transparent)}
- .copy-slide{padding-bottom:32px}.kicker{font-size:10px;letter-spacing:.07em;gap:9px}.kicker:before{width:23px;height:3px}
- h1{font-size:clamp(42px,12.4vw,70px);margin:18px 0 26px;line-height:1.03}
  .front .action{font-size:14px;padding:0 18px;min-height:48px;gap:16px}
- .scale div{width:80px}.controls button{width:42px;height:42px}
  #catalog{padding:30px var(--edge) 36px}
  .catalog-title h2{font-size:clamp(25px,7vw,35px)}
  .catalog-title a,.catalog-title button{font-size:13px;gap:7px}.catalog-title svg{width:18px}
