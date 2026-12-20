@@ -16,33 +16,6 @@
     'economy-profnastil-040': 490
   };
 
-  const defaultDemoCart = [
-    {
-      id: 'demo-1',
-      slug: 'premium-profnastil',
-      name: 'Профнастил 0,50 мм',
-      category: 'Премиум · Профнастил',
-      specs: ['0,50 мм', 'Бархат', 'Графит RAL 7024'],
-      image: 'assets/profile-sheet-hero.png',
-      price: 820,
-      qty: 1,
-      selected: true,
-      url: 'products/premium-profnastil.html'
-    },
-    {
-      id: 'demo-2',
-      slug: 'premium-metal-tile',
-      name: 'Металлочерепица 0,50 мм',
-      category: 'Премиум · Металлочерепица',
-      specs: ['0,50 мм', 'Шёлк', 'Вишня RAL 3005'],
-      image: 'assets/metal-tile-transparent-v2.png',
-      price: 950,
-      qty: 2,
-      selected: true,
-      url: 'products/premium-metal-tile.html'
-    }
-  ];
-
   const getCart = () => {
     try {
       const stored = localStorage.getItem(CART_STORAGE_KEY);
@@ -53,9 +26,7 @@
     } catch (e) {
       console.warn('Could not read cart from localStorage', e);
     }
-    // Initialize with demo cart on first visit
-    saveCart(defaultDemoCart);
-    return defaultDemoCart;
+    return [];
   };
 
   const saveCart = (items) => {

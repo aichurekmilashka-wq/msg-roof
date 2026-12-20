@@ -92,7 +92,7 @@
           url: window.location.pathname
         };
         if (idx >= 0) {
-          currentCart[idx] = { ...currentCart[idx], ...itemObj, qty: qty };
+          currentCart[idx].qty = qty;
         } else {
           currentCart.push(itemObj);
         }
