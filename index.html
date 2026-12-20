@@ -9,8 +9,8 @@
 <link rel="preload" href="media/condensed.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="site.css?v=pages1">
 <link rel="stylesheet" href="home.css?v=scene1">
-<link rel="stylesheet" href="showroom.css?v=6">
-<script defer src="showroom.js?v=6"></script>
+<link rel="stylesheet" href="showroom.css?v=auto1">
+<script defer src="showroom.js?v=auto1"></script>
 </head>
 <body class="front">
 <header></header>
@@ -26,7 +26,6 @@
   </div>
   <div class="scene-photo">
     <img src="media/home.webp" fetchpriority="high" alt="Кирпичный дом с двускатной крышей из металлочерепицы">
-    <div class="scene-index"><strong>01</strong> / <span class="scene-total">06</span></div>
     <div class="scene-dots" role="group" aria-label="Выберите изделие на фото"></div>
   </div>
   <div class="scene-body">
@@ -51,7 +50,12 @@
     </div>
     <div class="scene-steps">
       <button aria-label="Предыдущий объект"><svg viewBox="0 0 24 24"><path d="M22 12H3m7-7-7 7 7 7"/></svg></button>
-      <div class="scene-pairs" role="group" aria-label="Шесть объектов"></div>
+      <div class="scene-index">
+        <span><strong>01</strong> / <span class="scene-total">06</span></span>
+        <button type="button" class="scene-play" aria-label="Приостановить показ">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10M11 3v10"/></svg>
+        </button>
+      </div>
       <button aria-label="Следующий объект"><svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
     </div>
     <div class="scene-track"><div></div></div>

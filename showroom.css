@@ -25,16 +25,14 @@
 .showroom svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .scene-info a svg{transition:transform .2s}
 .scene-info a:hover svg{transform:translateX(5px)}
-.scene-index{position:absolute;bottom:4%;right:4%;padding:7px 14px;font:17px Roof,Arial;color:#fff;word-spacing:3px;background:#131821a6;border:1px solid #ffffff50;border-radius:8px;backdrop-filter:blur(8px)}
+.scene-index{display:flex;align-items:center;font:17px Roof,Arial;color:#6b7079;word-spacing:3px}
+.scene-index strong{font:23px Roof,Arial;color:var(--ink)}
+.scene-play{width:44px;height:44px;display:grid;place-items:center;color:var(--ink)}
+.scene-play:hover{color:var(--accent)}
+.scene-index .scene-play svg{width:16px;stroke-width:2.4}
+.scene-index .scene-play[data-paused=true] svg{fill:currentColor;stroke-width:1}
 .scene-info p{margin-top:9px;font-size:clamp(14px,1vw,18px);color:#53585e}
 .scene-steps{gap:12px}
-.scene-pairs{display:flex;gap:clamp(10px,1.3vw,24px);width:min(74%,520px)}
-.scene-pairs>div{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.scene-pairs button{display:block;position:relative;width:100%;height:clamp(44px,3.55vw,66px)}
-.scene-pairs img{display:block;object-fit:cover;width:100%;height:100%;border-radius:2px}
-.scene-pairs button[aria-pressed=true]:after{content:'';position:absolute;inset:-3px;border:2px solid var(--accent);border-radius:4px}
-.scene-pairs button[aria-pressed=false] img{filter:saturate(.6);opacity:.8}
-.scene-pairs button:hover img{filter:none;opacity:1}
 .scene-steps>button,.scene-bar button,.scene-zoom button{background:#f3f4f5;display:grid;place-items:center;width:46px;height:46px;color:var(--ink);border-radius:3px;font-size:26px}
 .scene-steps>button:hover,.scene-bar button:hover,.scene-zoom button:hover{background:#181b20;color:white}
 .scene-steps svg{width:23px}
@@ -81,11 +79,7 @@ body:has(.scene-dialog[open]){overflow:hidden}
 }
 @media(max-width:560px){
   .showroom{padding-top:8px}
-  .scene-index{font-size:14px;padding:4px 10px}
   .scene-steps{gap:8px}
-  .scene-steps>button{width:36px}
-  .scene-pairs{flex:1;gap:9px}
-  .scene-pairs>div{gap:4px}
   .scene-info p{font-size:12px;line-height:1.3;margin-top:6px}
   .scene-choices{justify-content:space-between;gap:6px;letter-spacing:-.02em}
   .scene-choices button{min-height:44px;letter-spacing:inherit}
