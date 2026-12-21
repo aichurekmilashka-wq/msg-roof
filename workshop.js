@@ -1,9 +1,9 @@
 (() => {
-  const block = document.getElementById('workshop');
+  const block = document.querySelector('#workshop, [data-workshop]');
   if (!block || !window.HTMLDialogElement) return;
-  const photos = [...block.querySelectorAll('.workshop-grid a')];
+  const photos = [...block.querySelectorAll('.workshop-grid a, a.workshop-photo')];
   block.insertAdjacentHTML('beforeend', `
-    <dialog aria-label="Фотографии производства">
+    <dialog class="workshop-dialog" aria-label="Фотографии производства">
       <button type="button" class="workshop-close" aria-label="Закрыть" autofocus>×</button>
       <img alt="">
       <div class="workshop-bar">
@@ -20,13 +20,10 @@
     current = (index + photos.length) % photos.length;
     const photo = photos[current];
     image.src = photo.href;
-    image.alt = photo.textContent;
-    caption.textContent = `${current + 1} / ${photos.length}　${photo.textContent}`;
+    image.alt = photo.textContent.trim() || photo.querySelector('img').alt;
+    caption.textContent = `${current + 1} / ${photos.length}　${image.alt}`;
   }
-  const links = [...photos, ...document.querySelectorAll('a.workshop-photo')];
-  links.forEach(photo => {
-    const index = photos.findIndex(item => item.href === photo.href);
-    if (index < 0) return;
+  photos.forEach((photo, index) => {
     photo.setAttribute('aria-haspopup', 'dialog');
     photo.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

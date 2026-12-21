@@ -2173,7 +2173,7 @@ const accessoriesData = [
     "is_linear": true,
     "unit": "пог. м",
     "element_length": 2.0,
-    "photo": "assets/accessories/170.jpg"
+    "photo": "assets/accessories/170.jpg?v=ral"
   },
   {
     "id": 171,
@@ -2183,7 +2183,7 @@ const accessoriesData = [
     "is_linear": true,
     "unit": "пог. м",
     "element_length": 2.0,
-    "photo": "assets/accessories/171.jpg"
+    "photo": "assets/accessories/171.jpg?v=ral"
   },
   {
     "id": 165,

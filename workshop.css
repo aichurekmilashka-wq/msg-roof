@@ -1,5 +1,4 @@
 #workshop {padding-top:0;scroll-margin-top:20px}
-.sheet #workshop {margin:44px 0;padding:0}
 #workshop .catalog-title span {color:#d71920;font-size:1.5em}
 .workshop-grid {
   display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/5);
@@ -24,11 +23,11 @@
 .workshop-bar span {flex:1;font-size:clamp(14px,1.3vw,21px);font-weight:550;font-variant-numeric:tabular-nums}
 .workshop-bar button,.workshop-close {width:46px;height:46px;border:1px solid #c9cdd0;font-size:24px;line-height:1}
 .workshop-bar button:hover,.workshop-close:hover {background:#d71920;color:white;border-color:#d71920}
-#workshop dialog {width:96vw;max-width:1600px;max-height:98dvh;margin:auto;background:#101215;color:white;padding:14px;border:none}
-#workshop dialog::backdrop {background:#0f1115ed}
-#workshop dialog img {display:block;margin:0;width:100%;height:calc(94vh - 120px);height:calc(94dvh - 120px);object-fit:contain}
+.workshop-dialog {width:96vw;max-width:1600px;max-height:98dvh;margin:auto;background:#101215;color:white;padding:14px;border:none}
+.workshop-dialog::backdrop {background:#0f1115ed}
+.workshop-dialog img {display:block;margin:0;width:100%;height:calc(94vh - 120px);height:calc(94dvh - 120px);object-fit:contain}
 .workshop-close {position:absolute;right:14px;top:14px;background:#141518bd;color:white;font-size:32px}
-body:has(#workshop dialog[open]) {overflow:hidden}
+body:has(.workshop-dialog[open]) {overflow:hidden}
 @media (max-width:1000px) {
   .workshop-grid {grid-auto-columns:30%}
 }
