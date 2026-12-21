@@ -23,7 +23,10 @@
     image.alt = photo.textContent;
     caption.textContent = `${current + 1} / ${photos.length}　${photo.textContent}`;
   }
-  photos.forEach((photo, index) => {
+  const links = [...photos, ...document.querySelectorAll('a.workshop-photo')];
+  links.forEach(photo => {
+    const index = photos.findIndex(item => item.href === photo.href);
+    if (index < 0) return;
     photo.setAttribute('aria-haspopup', 'dialog');
     photo.addEventListener('click', event => {
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
