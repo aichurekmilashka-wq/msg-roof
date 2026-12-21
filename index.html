@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="showroom.css?v=type1">
 <script defer src="showroom.js?v=hall1"></script>
 <link rel="stylesheet" href="type.css?v=1">
+<link rel="stylesheet" href="offer.css?v=1">
+<script defer src="offer.js?v=1"></script>
 </head>
 <body class="front">
 <header></header>
@@ -68,8 +70,15 @@
 </section>
 <section id="catalog">
 <div class="catalog-title"><h2>Наша продукция</h2><a href="catalog.html">Весь каталог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
-<div id="categories" class="ms-types"></div>
-<div class="ms-more"><a href="accessories.html">Доборные элементы →</a><a href="projects.html">Реализованные объекты →</a><a href="delivery.html">Доставка и оплата →</a></div>
+<div id="categories" class="offer-grid">
+  <div><a href="metal-tile.html" data-kind="metal-tile"><span class="sample"><img loading="lazy" src="media/home.webp" alt=""></span>Металлочерепица</a></div>
+  <div><a href="profnastil.html" data-kind="profnastil"><span class="sample"><img loading="lazy" src="media/barn.webp" alt=""></span>Профнастил</a></div>
+  <div><a href="psp.html" data-kind="psp"><span class="sample"><img loading="lazy" src="media/warehouse.webp" alt=""></span>Сэндвич-панели</a></div>
+  <div><a href="drainage.html" data-kind="drainage"><span class="sample"><img loading="lazy" src="media/cottage.webp" alt=""></span>Водостоки</a></div>
+  <div><a href="fencing.html" data-kind="fencing"><span class="sample"><img loading="lazy" src="media/plot.webp" alt=""></span>Ограждения</a></div>
+  <div><a href="accessories.html" data-kind="accessories"><span class="sample"><img loading="lazy" src="media/roof.webp" alt=""></span>Доборные элементы</a></div>
+</div>
+<div class="ms-more"><a href="#gutters">Элементы водостока →</a><a href="projects.html">Реализованные объекты →</a><a href="delivery.html">Доставка и оплата →</a></div>
 <div id="selection" hidden>
 <div class="catalog-title"><h2 id="category-name"></h2><button id="reset">Все категории ↑</button></div>
 <p class="catalog-notice">Изображения показывают тип изделия. Профиль, оттенок и комплектацию уточняйте при заказе.</p><div class="grade"></div>
@@ -355,11 +364,30 @@
     </section>
 
   </div></div></section>
+<section id="gutters" aria-labelledby="gutter-title">
+  <div class="gutter-intro">
+    <div>
+      <h2 id="gutter-title">Водосточные желоба</h2>
+      <p>Желоба собирают дождевую и талую воду со скатов. Через воронки и трубы вода уходит в ливневую канализацию или в дренажный лоток.</p>
+      <p>Для подбора системы НИКА понадобятся площадь скатов, длина карнизов и высота дома. По этим размерам рассчитаем количество желобов, труб и креплений.</p>
+      <a href="drainage.html">Смотреть водостоки <span aria-hidden="true">→</span></a>
+    </div>
+    <img src="media/offer/water.webp" width="1200" height="900" loading="lazy" alt="Металлический жёлоб с потоком воды">
+  </div>
+  <h2>Элементы водостока</h2>
+  <div class="offer-grid parts">
+    <div><a href="drainage.html#gutter" data-kind="gutter"><span class="sample"></span>Жёлоб</a></div>
+    <div><a href="drainage.html#bracket" data-kind="bracket"><span class="sample"></span>Кронштейн</a></div>
+    <div><a href="drainage.html#outlet" data-kind="outlet"><span class="sample"></span>Воронка</a></div>
+    <div><a href="drainage.html#pipe" data-kind="pipe"><span class="sample"></span>Водосточная труба</a></div>
+    <div><a href="drainage.html#elbow" data-kind="elbow"><span class="sample"></span>Колено</a></div>
+  </div>
+</section>
 <section class="feature" id="ideas">
 <div class="example"><img src="media/roof.webp" alt="Пример сочетания кровли с деревянным фасадом"><div class="tint"></div></div>
 <div class="info"><h2>Цвет кровли</h2><p>Посмотрите, как меняется облик дома с разными оттенками металлочерепицы.</p>
 <div class="palette"></div><strong id="hue" aria-live="polite"></strong>
-<p class="notice">Цвет на экране может отличаться от образца металла. Изображения объектов созданы с помощью ИИ. 3D-модели показывают форму изделий, размеры и профиль уточняйте при заказе.</p>
+<p class="notice">Цвет на экране может отличаться от образца металла. Иллюстрации зданий и материалов в обзоре продукции созданы с помощью ИИ. 3D-модели показывают форму изделий, размеры и профиль уточняйте при заказе.</p>
 <a class="action" href="#metal-tile">Выбрать металлочерепицу <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="23" height="23" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg></a></div>
 </section>
 <section class="company-banner" id="benefits" aria-labelledby="company-heading">
@@ -371,7 +399,7 @@
 </section>
 </main>
 
-<script src="site.js?v=layout2"></script>
+<script src="site.js?v=offers1"></script>
 <script id="products-data" type="application/json">
   [{"slug": "premium-profnastil", "name": "Профнастил", "heading": "Профнастил 0,50–0,70", "thicknesses": ["0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-psp", "name": "Сэндвич-панель", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["Бархат", "Шёлк"]}, {"slug": "premium-drainage", "name": "Водосток НИКА", "heading": "Металл НИКА", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "premium-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,45", "0,50"], "coatings": ["ПЭ", "Принт"]}, {"slug": "standard-profnastil", "name": "Профнастил", "heading": "Профнастил 0,40–0,70", "thicknesses": ["0,35", "0,40 МСГ", "0,40", "0,45", "0,50", "0,60", "0,65", "0,70", "0,80"], "coatings": ["ПЭ", "Zn"]}, {"slug": "standard-metal-tile", "name": "Металлочерепица", "heading": "МЧ 0,45–0,55", "thicknesses": ["0,40", "0,45", "0,50"], "coatings": ["ПЭ", "Супер"]}, {"slug": "standard-psp", "name": "Сэндвич-панель", "heading": "ПСП 0,45–0,55", "thicknesses": ["0,45", "0,50", "0,55"], "coatings": ["ПЭ"]}, {"slug": "standard-accessories", "name": "Водосток и снегозадержатели", "heading": "Водосток и снегозадержатели", "thicknesses": [], "coatings": ["Металл НИКА"]}, {"slug": "standard-fencing", "name": "Штакетник и 3D-забор", "heading": "Штакетник и 3D-забор", "thicknesses": ["0,40", "0,45"], "coatings": ["ПЭ"]}, {"slug": "economy-profnastil-035", "name": "Профнастил", "heading": "Профнастил 0,35", "thicknesses": ["0,35"], "coatings": ["ПЭ", "Zn"]}, {"slug": "economy-profnastil-040", "name": "Профнастил", "heading": "Профнастил 0,40", "thicknesses": ["0,40 МСГ", "0,40"], "coatings": ["ПЭ", "Zn"]}]
 </script>

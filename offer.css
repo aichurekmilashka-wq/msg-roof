@@ -1,0 +1,94 @@
+.offer-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(28px,4.2vw,72px) 5px;
+  margin-top:clamp(18px,1.5vw,26px);
+}
+.offer-grid > div {position:relative}
+.offer-grid a {
+  display:block;
+  text-align:center;
+  text-transform:uppercase;
+  font-size:clamp(15px,1.32vw,23px);
+  font-stretch:93%;
+  font-weight:750;
+  line-height:1.2;
+}
+.offer-grid a[aria-current=true] {color:var(--accent)}
+.sample {
+  display:block;
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  margin-bottom:clamp(10px,1vw,18px);
+  background:#ebedef;
+}
+/* Each frame is inset slightly to keep the adjacent sprite cells out of view. */
+.sample::before,.parts .sample::after {
+  content:"";
+  position:absolute;
+  inset:-1%;
+  background:var(--photo,url(media/offer/materials.webp)) var(--x,0%) var(--y,0%)/var(--width,300%) 200% no-repeat;
+}
+[data-kind="profnastil"],[data-kind="fencing"],[data-kind="outlet"] {--x:50%}
+[data-kind="psp"],[data-kind="accessories"],[data-kind="elbow"],[data-kind="bracket"] {--x:100%}
+[data-kind="drainage"],[data-kind="fencing"],[data-kind="accessories"] {--y:100%}
+.sample img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-kind="fencing"] img {object-position:25% center}
+[data-kind="accessories"] img {object-position:73% center}
+.parts {grid-template-columns:repeat(5,minmax(0,1fr));--photo:url(media/offer/gutters.webp)}
+.parts a {font-size:clamp(16px,1.28vw,22px);text-transform:none}
+.parts [data-kind="pipe"],.parts [data-kind="bracket"] {--photo:url(media/offer/pipes.webp);--width:200%}
+.parts .sample::after {--y:100%}
+.sample img,.parts .sample::after {opacity:0;transition:opacity .32s ease}
+.offer-grid a:is(:focus-visible,.show-example) .sample img,
+.offer-grid a:is(:focus-visible,.show-example) .sample::after {opacity:1}
+@media (hover:hover) {
+  .offer-grid a:hover .sample img,.offer-grid a:hover .sample::after {opacity:1}
+}
+.offer-swap {
+  display:none;
+  position:absolute;right:7px;top:7px;
+  align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;
+  color:#141518;background:#fffd;
+  backdrop-filter:blur(8px);box-shadow:0 1px 5px #0002;
+}
+.offer-swap[aria-pressed=true] {background:#15171ad9;color:white}
+@media (hover:none),(any-pointer:coarse) {
+  .offer-swap {display:flex}
+}
+#gutters {padding:0 var(--edge) clamp(44px,5vw,90px)}
+.gutter-intro {
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;margin-bottom:clamp(32px,3.8vw,64px)
+}
+.gutter-intro > div {padding:0 15% 0 7%}
+.gutter-intro h2 {font-size:clamp(29px,2.52vw,44px)}
+.gutter-intro h2::after {content:"";display:block;width:52px;height:6px;background:#d71920;margin:20px 0 clamp(20px,3vw,54px)}
+.gutter-intro p {line-height:1.45;font-size:clamp(17px,1.45vw,25px)}
+.gutter-intro p+p {margin-top:1.3em;font-size:clamp(15px,1.1vw,19px)}
+.gutter-intro a {display:inline-flex;gap:14px;align-items:center;margin-top:1.3em;font-weight:650;color:#b61130}
+.gutter-intro a:hover {text-decoration:underline}
+.gutter-intro img {width:100%;height:auto;clip-path:polygon(0 0,100% 0,100% 100%,17% 100%,0 89%)}
+.part-list {margin:0 0 24px}
+.part-list div {padding:16px;border-left:4px solid transparent;scroll-margin-top:16px}
+.part-list div:target {border-color:#d71920;background:#f7f7f8}
+.part-list dt {font-size:21px;font-weight:700}
+.part-list dd {margin:4px 0 0;font-size:17px}
+@media (max-width:1000px) {
+  .gutter-intro>div {padding:0 6% 0 0}
+  .parts a {font-size:15px}
+}
+@media (max-width:760px) {
+  .offer-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 6px}
+  .offer-grid a {font-size:clamp(12px,3.35vw,18px);font-stretch:88%}
+  .parts a {font-size:clamp(14px,3.7vw,18px)}
+  .parts>div:last-child {grid-column:span 2;width:calc(50% - 3px);justify-self:center}
+  .gutter-intro {grid-template-columns:1fr;gap:22px}
+  .gutter-intro>div {padding:0}
+  #gutters > h2 {font-size:clamp(25px,6.6vw,36px)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .sample img,.parts .sample::after {transition:none}
+}
