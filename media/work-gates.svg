@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="#505a65" stroke-linejoin="round">
+  <defs>
+    <pattern id="seams" width="16" height="13" patternUnits="userSpaceOnUse"><rect width="16" height="13" fill="#f1f3f5" stroke="none"/><path d="M0 1h16" stroke="#d3d9de"/></pattern>
+    <g id="gate">
+      <path d="M0 107V0h111v107" fill="#a90d29" stroke="#a90d29"/>
+      <path d="M5 107V6h102v101Z" fill="#f35a67" stroke="#a90d29"/>
+      <path d="M5 23h102M5 40h102M5 57h102M5 74h102M5 91h102" stroke="#a90d29"/>
+      <path d="M5 24h102M5 41h102M5 58h102M5 75h102M5 92h102" stroke="#ff9a9f"/>
+      <path d="M48 99h16" stroke="#831328" stroke-width="3"/>
+      <path d="M-5 107V-5h121v112" stroke="#4c5158" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="480" height="270" fill="#fff" stroke="none"/>
+  <path d="M14 229l423-118M58 242l405-114M125 246l273-76" stroke="#c6ced5"/>
+  <g transform="matrix(1 -.28 0 1 113 99)">
+    <path d="M0 0h304v137H0Z" fill="url(#seams)"/>
+    <path d="M0 0h304v7H0Z" fill="#8a959f"/>
+    <use href="#gate" x="19" y="30"/>
+    <use href="#gate" x="170" y="30"/>
+  </g>
+  <path d="M113 99l-61-32v137l61 32Z" fill="#c6ced6"/>
+  <path d="M113 99L52 67l179-50h186Z" fill="#edf0f3"/>
+  <path d="M52 74l61 32m-61-5 61 32m-61-5 61 32m-61-5 61 32m-61-5 61 32" stroke="#98a4af"/>
+  <path d="M120 248l139-39m23-6 136-38" stroke="#b6bfc7"/>
+</svg>

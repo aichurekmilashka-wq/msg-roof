@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="#5d6874" stroke-linejoin="round">
+  <defs>
+    <g id="truss" stroke="#c8102d">
+      <path d="M0 148V46L83 0l82 10v102" stroke-width="5"/>
+      <path d="M0 62l83-46 82 10M0 46l17 7V37l16 7V28l17 7V18l16 7V9l17 7V0l17 18V2l16 18V4l16 18V6l17 18V8l16 18" stroke-width="2.4"/>
+      <path d="M-4 148h9m155-36h10" stroke="#55616a" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="480" height="270" fill="white" stroke="none"/>
+  <path d="M9 158l247 100 216-50M8 172l214 87" stroke="#c5cdd4"/>
+  <path d="M29 162l183-43 229 94-183 41Z" fill="#eff1f4"/>
+  <path d="M90 148l226 93M144 137l226 92M104 192l181-44M179 222l179-43" stroke="#ccd4db"/>
+  <g transform="translate(46 14)">
+    <use href="#truss"/>
+    <path d="M165 10l209 85M165 26l209 85M165 79l209 85M165 111l53-79v101l-53-107M321 175l53-80v102l-53-122" stroke-width="2"/>
+    <use href="#truss" x="52" y="21"/>
+    <use href="#truss" x="104" y="42"/>
+    <use href="#truss" x="156" y="63"/>
+    <use href="#truss" x="208" y="84"/>
+    <path d="M0 46l208 84M28 30l208 84M56 14l208 84M83 0l208 84M110 3l208 84M138 7l208 84M0 62l208 84M0 110l208 84M0 148l52-81v102L0 46M156 211l52-81v102l-52-123" stroke-width="2.2"/>
+  </g>
+</svg>

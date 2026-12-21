@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 270" fill="none" stroke="#525961" stroke-linejoin="round">
+  <defs>
+    <pattern id="sheet" width="12" height="100" patternUnits="userSpaceOnUse"><rect width="12" height="100" fill="#dbe0e6"/><path d="M1 0v100" stroke="#bec5cb"/></pattern>
+    <pattern id="glass" width="16" height="24" patternUnits="userSpaceOnUse"><rect width="16" height="24" fill="#707c88"/><path d="M0 0v24M0 12h16" stroke="#fff"/></pattern>
+    <pattern id="roof" width="18" height="8" patternTransform="skewX(-35) rotate(18)" patternUnits="userSpaceOnUse"><rect width="18" height="8" fill="#ed5060" stroke="none"/><path d="M0 0h18" stroke="#bf1e32"/></pattern>
+  </defs>
+  <rect width="480" height="270" fill="white" stroke="none"/>
+  <path d="M9 162l213 88 246-98M10 183l173 70m126-31 157-62" stroke="#cad0d5"/>
+  <path d="M49 156l184 81 219-89-192-55Z" fill="#e1e5e9" stroke="none"/>
+  <path d="M49 100v63l169 69v-63Z" fill="#f3f5f7"/>
+  <path d="M218 169v63l212-86V83Z" fill="url(#sheet)"/>
+  <path d="M49 100l212-86 169 69-212 86Z" fill="url(#roof)" stroke="#af162d"/>
+  <path d="M49 100v9l169 69 212-86v-9l-212 86Z" fill="#bd1027" stroke="#af162d"/>
+  <g transform="matrix(1 .408 0 1 49 100)">
+    <path d="M9 29h151v34H9Z" fill="url(#glass)"/>
+    <path d="M60 63V29h41v34M81 63V29" stroke="#fff" stroke-width="2"/>
+    <path d="M40 27l-17 13h84l17-13Z" fill="#e7eaee"/>
+    <path d="M23 40v30m84-30v30" stroke-width="2"/>
+  </g>
+  <path d="M218 169v9m12 48v-27l45-18v27m12-5v-27l45-18v27m12-5v-27l44-18v27" fill="#adb6be"/>
+</svg>
