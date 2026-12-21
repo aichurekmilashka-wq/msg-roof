@@ -86,3 +86,12 @@
   .extras img{height:150px}.extras article div button{flex:1}
 }
 .project:target,#facades:target{border-top-color:#d71920;background:linear-gradient(#fff4f5,transparent);padding-inline:clamp(12px,2vw,28px)}
+
+.panel-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:12px 0 42px}
+.panel-options .solution-photo {aspect-ratio:2.25}
+.panel-options .solution-photo::before {inset:-26% -1%}
+.panel-options section {border-bottom:3px solid transparent;padding-bottom:18px}
+.panel-options section:target {border-color:#d71920}
+.panel-options p {color:#454b52;font-size:17px;line-height:1.55;margin-top:14px}
+.cut-example {margin:20px 0;padding:16px 24px;background:#f4f5f6;border-left:4px solid #d71920;font-variant-numeric:tabular-nums;line-height:1.65}
+@media(max-width:800px){.panel-options{grid-template-columns:1fr;gap:22px}}

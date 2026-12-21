@@ -118,12 +118,12 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
 }
 .solution-photo::before {
   content:"";position:absolute;inset:-1%;
-  background:url(media/solutions.webp) 0 0/200% 200% no-repeat;
+  background:url(media/solutions.webp?v=panels2) 0 0/200% 200% no-repeat;
   transition:transform .4s ease;
 }
-.solution-photo.frame::before {background-position:100% 0}
-.solution-photo.wall::before {background-position:0 100%}
-.solution-photo.plan::before {background-position:100% 100%}
+.solution-photo.roofing::before {background-position:100% 0}
+.solution-photo.gutters::before {background-position:0 100%}
+.solution-photo.cut::before {background-position:100% 100%}
 .solution-grid a:is(:hover,:focus-visible) .solution-photo::before {transform:scale(1.035)}
 .solution-grid a:is(:hover,:focus-visible),.home-section a:is(:hover,:focus-visible) h3 {color:#c41327}
 .home-credit {margin-top:30px;font-size:14px;color:#636970}
@@ -131,7 +131,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
 #projects {background:#f4f5f6}
 #projects .catalog-title a {display:flex;align-items:center;gap:10px;white-space:nowrap}
 #projects .catalog-title span {color:#d71920;font-size:1.5em}
-.work-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+.work-grid img {aspect-ratio:2.4;object-fit:contain;background:#fff}
 .home-section img {display:block;width:100%;height:auto;margin-bottom:clamp(18px,1.6vw,28px)}
 .home-section small {color:#60676f;font-size:clamp(14px,1vw,16px)}
 .home-section h3 {
@@ -148,7 +148,7 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
 @media(max-width:900px) {
   .work-grid {grid-template-columns:1fr}
   .work-grid a {display:grid;grid-template-columns:38% 1fr;column-gap:24px;align-content:center}
-  .work-grid img {grid-row:1/4;align-self:center;margin:0}
+  .work-grid img {grid-row:1/4;align-self:center;margin:0;aspect-ratio:3/2}
   .news-grid {grid-template-columns:1fr}
 }
 @media(max-width:640px) {

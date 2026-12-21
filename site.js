@@ -14,8 +14,8 @@
   const icon = key => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
   const types = [
     ['metal-tile','Металлочерепица','metal-tile-transparent-v2','крыша черепица кровля'],
-    ['profnastil','Профнастил','profile-sheet-hero','профлист фасады лист забор'],
-    ['psp','Сэндвич-панели','sandwich-assembled-v1','псп панели сэндвич'],
+    ['profnastil','Профнастил','profile-sheet-hero','профлист фасады лист забор нарезка профнастила в размер резка'],
+    ['psp','Сэндвич-панели','sandwich-assembled-v1','псп панели сэндвич стеновые панели кровельные панели стеновые сэндвич-панели кровельные сэндвич-панели'],
     ['drainage','Водостоки','drainage-transparent-v2','желоба трубы снегозадержатели ника комплектующие'],
     ['fencing','Ограждения','fence-systems-v1','заборы штакетник 3d']
   ];

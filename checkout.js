@@ -1,6 +1,13 @@
 (() => {
   const get = id=>document.getElementById(id);
   const form=get('request'), f=form.elements, review=get('review');
+  const topics = new Map([
+    ['walls',['Стеновые сэндвич-панели','Укажите размеры стен и проёмов или приложите чертёж фасада.']],
+    ['roofing',['Кровельные сэндвич-панели','Укажите размеры и уклон скатов, шаг опор или приложите проект.']],
+    ['cut',['Нарезка профнастила в размер','Например, 3 500 мм — 12 листов, 2 800 мм — 6 листов.']]
+  ]);
+  const topic=topics.get(new URLSearchParams(location.search).get('product'));
+  if(topic) f.notes.placeholder=topic[1];
   const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('mc37_'+key))||fallback;}catch{return fallback;}};
   const profile=read('business_profile',{});
   if(profile.name||profile.inn){
@@ -18,6 +25,7 @@
   function display(){
     const items=selection();
     get('lines').replaceChildren();
+    if(topic) items.unshift(topic[0]);
     for(const text of (items.length?items:['Позиций нет. Опишите проект или приложите чертёж.'])){
       const line=document.createElement('p');
       line.textContent=text;
@@ -41,10 +49,10 @@
     if(plan && (plan.size>10485760 || !/\.(pdf|jpg|jpeg|png|xlsx|docx)$/i.test(plan.name))){
       get('err').textContent='Выберите PDF, JPG, PNG, XLSX или DOCX до 10 МБ.';return;
     }
-    if(!items.length&&!plan&&!f.notes.value.trim()){
-      get('err').textContent='Укажите, что нужно рассчитать, добавьте товар или файл.';return;
+    if((topic||!items.length)&&!plan&&!f.notes.value.trim()){
+      get('err').textContent=topic?'Укажите размеры или приложите файл.':'Укажите, что нужно рассчитать, добавьте товар или файл.';return;
     }
-    body=['Здравствуйте! Прошу рассчитать заказ.',f.customer.value.trim(),reply,
+    body=['Здравствуйте! Прошу рассчитать заказ.',topic?.[0],f.customer.value.trim(),reply,
       f.business.checked?[profile.name,profile.inn?'ИНН '+profile.inn:''].filter(Boolean).join(', '):'',
       f.method.value+(f.town.required?', '+f.town.value.trim():''),
       items.map((line,i)=>(i+1)+'. '+line).join('\n\n'),f.notes.value.trim(),
