@@ -88,5 +88,4 @@
     if(document.getElementById('contacts'))footer.removeAttribute('id');
     document.body.append(footer);
   });
-  if(document.querySelector('#categories'))document.querySelector('#categories').innerHTML = categories;
 })();
