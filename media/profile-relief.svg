@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="470" viewBox="0 0 2048 470" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="face">
+      <stop stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".15" stop-color="#fff" stop-opacity=".20"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#420005" stop-opacity=".16"/>
+    </linearGradient>
+    <linearGradient id="rib">
+      <stop stop-color="#630004" stop-opacity=".35"/>
+      <stop offset=".44" stop-color="#630004" stop-opacity=".5"/>
+      <stop offset=".88" stop-color="#630004" stop-opacity=".66"/>
+      <stop offset=".93" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".15"/>
+    </linearGradient>
+    <pattern id="lines" width="10" height="20" patternUnits="userSpaceOnUse">
+      <path d="M1 0v20" stroke="#fff" stroke-width="3" opacity=".34"/>
+      <path d="M4 0v20" stroke="#630004" stroke-width="3" opacity=".24"/>
+    </pattern>
+    <pattern id="profile" width="340" height="1080" patternUnits="userSpaceOnUse">
+      <path fill="url(#face)" d="M0 0h300v1045H0z"/>
+      <path fill="url(#lines)" d="M6 0h288v1045H6z"/>
+      <path fill="#730004" opacity=".53" d="M0 1045h300v18H0z"/>
+      <path fill="url(#rib)" d="M300 0h40v1045l-40 18Z"/>
+      <path fill="white" opacity=".49" d="M334 0h5v1045h-5z"/>
+    </pattern>
+  </defs>
+  <g transform="matrix(1 -.265 .5 1 -1360 -310)">
+    <path d="M0 0H2380V1080H0Z" fill="url(#profile)"/>
+  </g>
+</svg>
