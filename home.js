@@ -1,15 +1,14 @@
 const one = selector => document.querySelector(selector);
 const many = selector => Array.from(document.querySelectorAll(selector));
 
-function choices(selector, names, select, colors) {
+function choices(selector, names, select) {
   const group = one(selector);
   group.replaceChildren();
   names.forEach((name, i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label', name);
-    if (colors) button.style.background = colors[i];
-    else button.textContent = name;
+    button.textContent = name;
     button.onclick = () => {
       for (const item of group.children) item.setAttribute('aria-pressed', item === button);
       select(i, name);
@@ -18,12 +17,6 @@ function choices(selector, names, select, colors) {
   });
   group.firstChild.click();
 }
-const tones = ['#41454c','#841c32','#5f3528','#20533d','#dde0db'];
-choices('.palette',['Графит · RAL 7024','Вишня · RAL 3005','Шоколад · RAL 8017','Зелёный · RAL 6005','Белый · RAL 9003'],(i,name)=>{
-  one('#hue').textContent=name;
-  one('.tint').style.background = i ? tones[i] : 'transparent';
-  one('.tint').style.mixBlendMode = i===4?'screen':'color';
-},tones);
 const categories = many('#categories a');
 const cards = many('.product');
 const grades = ['Все серии','Премиум','Стандарт','Эконом'];
@@ -57,9 +50,3 @@ document.addEventListener('click',e=>{
   if(link && link.hash===location.hash)selectKind(link.hash);
 });
 document.addEventListener('DOMContentLoaded',()=>selectKind(location.hash));
-
-one('#ideas .action').addEventListener('click',()=>{
-  const selected = one('.palette [aria-pressed=true]').getAttribute('aria-label');
-  cards.filter(el=>el.dataset.kind==='metal-tile' && !el.querySelector('.cart-control.is-active'))
-    .forEach(el=>el.querySelector('.color-option[title="'+selected+'"]')?.click());
-});

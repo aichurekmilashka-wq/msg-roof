@@ -85,3 +85,4 @@
   .filter{padding:16px}.sheet label{font-size:14px}
   .extras img{height:150px}.extras article div button{flex:1}
 }
+.project:target,#facades:target{border-top-color:#d71920;background:linear-gradient(#fff4f5,transparent);padding-inline:clamp(12px,2vw,28px)}
