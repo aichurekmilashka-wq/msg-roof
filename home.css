@@ -73,6 +73,40 @@ footer small{grid-column:1/-1;border-top:1px solid #ffffff36;padding-top:21px;co
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.feature + .feature{margin-top:clamp(24px,3vw,54px)}
+/* Company introduction */
+.company-banner{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:4vw;min-height:min(22.9vw,480px);color:#fff;background:#cf101d;
+  margin-block:clamp(24px,2.4vw,48px);padding:clamp(48px,4.45vw,105px) max(9.8vw, (100vw - 1650px)/2);
+  clip-path:polygon(0 0,89.7% 0,100% 21%,100% 100%,9.6% 100%,0 80%);
+}
+.company-banner:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url(media/profile-relief.svg) center/100% 100% no-repeat;
+  opacity:.22;mask-image:linear-gradient(90deg,#000 25%,#000a 60%,transparent 87%);
+}
+.company-banner h2{
+  font-size:clamp(28px,2.5vw,52px);font-weight:800;line-height:1.32;
+  letter-spacing:-.02em;text-wrap:balance;max-width:16em;
+}
+.company-banner p{font-size:clamp(16px,1.25vw,25px);line-height:1.52;text-wrap:pretty}
+.company-banner a{
+  display:inline-flex;align-items:center;justify-content:center;text-transform:uppercase;
+  background:#08090a;color:white;font-size:clamp(15px,1.2vw,24px);font-weight:600;
+  min-height:clamp(48px,3.55vw,72px);padding:0 1.65em;margin-top:1.15em;border-radius:3px;
+  transition:background .18s,color .18s;
+}
+.company-banner a:is(:hover,:focus-visible){background:white;color:#b3101c;outline-color:white}
+@media(max-width:1050px){
+  .company-banner{padding-inline:7vw;clip-path:polygon(0 0,90% 0,100% 12%,100% 100%,10% 100%,0 88%)}
+}
+@media(max-width:760px){
+  .company-banner{
+    grid-template-columns:1fr;gap:18px;padding:48px 6vw 56px;
+    clip-path:polygon(0 0,81% 0,100% 32px,100% 100%,19% 100%,0 calc(100% - 32px));
+  }
+  .company-banner:before{background-size:auto 100%;background-position:34% center;opacity:.17}
+  .company-banner h2{line-height:1.18;font-size:clamp(26px,7vw,36px);max-width:18em}
+}
 .kit-pair img{display:block;height:clamp(130px,16vw,280px)}
 .catalog-notice{margin:14px 0;color:#505862;font-size:15px}
